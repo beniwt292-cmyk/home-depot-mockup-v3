@@ -22,9 +22,9 @@ export const DEFAULT_HOME_PAGE_SETTINGS = {
     headline: "PAINT MEETS SHADES",
     subhead: "Pick your BEHR paint color and get VENETA roller shades matched to your walls.",
     ctaText: "Find Your Match",
-    ctaUrl: "/window-treatments/product/535414-COPY",
+    ctaUrl: "/window-treatments/product/535414-BEHR",
     imageUrl: "",
-    productModel: "535414-COPY"
+    productModel: "535414-BEHR"
   },
   sponsoredSecond: {
     label: "Sponsored",
@@ -60,7 +60,7 @@ export function mergeHomePageSettings(value) {
   };
 }
 
-const RECENTLY_VIEWED_MODELS = ["535414-COPY", "535415", "535406", "534305", "706321"];
+const RECENTLY_VIEWED_MODELS = ["535414-BEHR", "535415", "535406", "534305", "706321"];
 const DEAL_MODELS = ["503445", "501914", "649309", "505225"];
 const DEAL_PCTS = [0.4, 0.3, 0.25, 0.35];
 const TOP_SAVINGS_MODELS = ["535414", "535406", "1049097", "534896", "505214", "524531"];
@@ -73,7 +73,13 @@ const SAVINGS_TILES = [
 ];
 
 function findByModel(products, model) {
-  return products.find((product) => String(product?.model || "").trim() === model);
+  const key = String(model || "").trim();
+  const exact = products.find((product) => String(product?.model || "").trim() === key);
+  if (exact) return exact;
+  if (key === "535414-COPY") {
+    return products.find((product) => String(product?.model || "").trim() === "535414-BEHR");
+  }
+  return undefined;
 }
 
 function pickProducts(products, models, count) {

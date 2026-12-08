@@ -126,16 +126,32 @@ function getCategoryFilterForLink(label, categoryOptions = []) {
   }
 }
 
-function getProductRouteKey(product) {
-  return String(product?.model || product?.id || "").trim();
+function isPlaceholderModel(model) {
+  const clean = String(model || "").trim();
+  return !clean || /^0+$/.test(clean);
 }
 
-function getProductRoutePath(product) {
-  return `${PRODUCT_ROUTE_PREFIX}/${encodeURIComponent(getProductRouteKey(product))}`;
+function getProductRouteKey(product, allProducts = []) {
+  const model = String(product?.model || "").trim();
+  if (!isPlaceholderModel(model)) {
+    const isDuplicate = Array.isArray(allProducts) && allProducts.length > 0
+      && allProducts.filter((item) => String(item?.model || "").trim() === model).length > 1;
+    if (!isDuplicate) return model;
+  }
+  return String(product?.id ?? model).trim();
 }
 
-function getConfiguratorRoutePath(product) {
-  return `${getProductRoutePath(product)}/configure`;
+function getProductRoutePath(product, allProducts = []) {
+  return `${PRODUCT_ROUTE_PREFIX}/${encodeURIComponent(getProductRouteKey(product, allProducts))}`;
+}
+
+function getConfiguratorRoutePath(product, allProducts = []) {
+  return `${getProductRoutePath(product, allProducts)}/configure`;
+}
+
+function getEstimatedDeliveryLabel(daysAhead = 12) {
+  const date = new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000);
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
 function parseAppRoute(path) {
@@ -195,7 +211,7 @@ const DEFAULT_CATEGORY_PAGE_SETTINGS = {
     imageUrl: "",
     kicker: "Limited Time",
     headline: "UP TO 40% OFF",
-    body: "Select Custom Blinds & Shades. Ends 5/13.",
+    body: "Select Custom Blinds & Shades. Limited Time Offer.",
     ctaText: "Shop Now"
   }
 };
@@ -883,9 +899,13 @@ function Crumbs({ items }) {
   ));
 }
 
-const HEADER_DEPARTMENT_LINKS = ["Deals", "Halloween", "Appliances", "Building", "Flooring", "Hardware", "Lumber & Composites", "Outdoors", "Paint", "Plumbing", "Tools", "Window Treatments"];
+const HEADER_DEPARTMENT_LINKS = ["Deals", "Home Decor", "Appliances", "Building", "Flooring", "Hardware", "Lumber & Composites", "Outdoors", "Paint", "Plumbing", "Tools", "Window Treatments"];
 
-function Header({ searchQuery, setSearchQuery, openEditor, compareCount, onNavigate, activePath = "" }) {
+function Header({ searchQuery, setSearchQuery, onSearchSubmit, openEditor, compareCount, onNavigate, activePath = "" }) {
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    onSearchSubmit?.(searchQuery);
+  };
   return (
     <header className="hd-header hd-screenshot-header">
       <div className="top-strip">#1 Home Improvement Retailer</div>
@@ -898,10 +918,10 @@ function Header({ searchQuery, setSearchQuery, openEditor, compareCount, onNavig
           <span className="hd-store-item"><Store size={15} /> Store <b>10PM</b></span>
           <span className="hd-store-item"><Truck size={16} /> 12345</span>
         </div>
-        <div className="search-wrap hd-search-wrap">
-          <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="What can we help you find today?" />
-          <button type="button" className="hd-search-submit" aria-label="Search"><Search size={21} /></button>
-        </div>
+        <form className="search-wrap hd-search-wrap" onSubmit={handleSearchSubmit}>
+          <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="What can we help you find today?" aria-label="Search products" />
+          <button type="submit" className="hd-search-submit" aria-label="Search"><Search size={21} /></button>
+        </form>
         <div className="hd-header-icons">
           <button type="button" className="hd-nav-icon"><Package size={25} /><span>Shop All</span></button>
           <button type="button" className="hd-nav-icon"><Grid size={25} /><span>Services</span></button>
@@ -926,14 +946,26 @@ function Header({ searchQuery, setSearchQuery, openEditor, compareCount, onNavig
 }
 
 function Rating({ rating, reviews }) {
-  const displayRating = 5;
-  const displayReviews = 1000;
+  const parsedRating = Number(rating);
+  const displayRating = Number.isFinite(parsedRating) && parsedRating > 0 ? Math.min(5, Math.max(0, parsedRating)) : 4.5;
+  const parsedReviews = Number(reviews);
+  const displayReviews = Number.isFinite(parsedReviews) && parsedReviews > 0 ? Math.round(parsedReviews) : 0;
   return (
     <div className="rating">
-      <span className="stars">
-        {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={13} className="filled-star" />)}
+      <span className="stars" aria-label={`${displayRating.toFixed(1)} out of 5 stars`}>
+        {Array.from({ length: 5 }).map((_, i) => {
+          const fill = Math.max(0, Math.min(1, displayRating - i));
+          return (
+            <span key={i} className="rating-star-wrap">
+              <Star size={13} className="empty-star" />
+              <span className="rating-star-fill" style={{ width: `${fill * 100}%` }}>
+                <Star size={13} className="filled-star" />
+              </span>
+            </span>
+          );
+        })}
       </span>
-      <span>({displayRating.toFixed(1)} / {displayReviews})</span>
+      <span>{displayReviews > 0 ? `(${displayRating.toFixed(1)} / ${displayReviews.toLocaleString()})` : `(${displayRating.toFixed(1)})`}</span>
     </div>
   );
 }
@@ -1550,9 +1582,14 @@ function ProductDetailPage({ product, onBack, onCustomize, onHome, onCategoryLan
   const isPreCutProduct = normalizeShopType(product.shopType) === "Pre-Cut";
   const breadcrumbItems = getProductBreadcrumbs(product);
   const internetNumber = product.internetNumber || product.internet || product.internetId || product.itemNumber || "305091385";
-  const reviewCount = 1000;
-  const questionCount = 100;
-  const ratingValue = 5;
+  const parsedPdpRating = Number(product.rating);
+  const ratingValue = Number.isFinite(parsedPdpRating) && parsedPdpRating > 0 ? Math.min(5, Math.max(0, parsedPdpRating)) : 4.5;
+  const parsedPdpReviews = Number(product.reviews);
+  const reviewCount = Number.isFinite(parsedPdpReviews) && parsedPdpReviews >= 0 ? Math.round(parsedPdpReviews) : 0;
+  const parsedPdpQuestions = Number(product.questions);
+  const questionCount = Number.isFinite(parsedPdpQuestions) && parsedPdpQuestions >= 0
+    ? Math.round(parsedPdpQuestions)
+    : (reviewCount > 0 ? Math.max(1, Math.round(reviewCount * 0.1)) : 0);
   const stockPriceDisplay = isPreCutProduct ? getStockCardPriceDisplay(product) : null;
   const stockLowestPrice = stockPriceDisplay
     ? toPriceNumber(stockPriceDisplay.type === "custom" ? stockPriceDisplay.text : stockPriceDisplay.min, toPriceNumber(product.price || product.pdpPrice || product.detailPrice || product.configuredPrice, 0))
@@ -1565,7 +1602,8 @@ function ProductDetailPage({ product, onBack, onCustomize, onHome, onCategoryLan
   const hasPdpDiscount = Number.isFinite(displayWas) && displayWas > displayPrice;
   const [dollars, cents] = money(displayPrice);
   const savingsPct = hasPdpDiscount ? Math.round(((displayWas - displayPrice) / displayWas) * 100) : 0;
-  const pdpPromoText = product.promo || (hasPdpDiscount ? "Save up to 25% off Select Custom Blinds from Bali, Levolor and Veneta! Now through 5/13!" : "");
+  const pdpPromoText = product.promo || (hasPdpDiscount ? `Save ${savingsPct}% on Select Custom Window Treatments! Limited Time Offer` : "");
+  const cardOfferPrice = Math.max(0, displayPrice - 25).toFixed(2);
   const pdpFractions = ["0/0", "1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8"];
   const wholeOptions = Array.from({ length: 121 }, (_, i) => String(i));
 
@@ -1765,8 +1803,8 @@ function ProductDetailPage({ product, onBack, onCustomize, onHome, onCategoryLan
 
           <div className="pdp-shot-rating-row">
             {renderStars()}
-            <a className="pdp-shot-rating-link" href="#0">{ratingValue.toFixed(1)} ({reviewCount})</a>
-            <a className="pdp-shot-qa-link" href="#0">Questions &amp; Answers ({questionCount})</a>
+            <a className="pdp-shot-rating-link" href="#0">{ratingValue.toFixed(1)} ({reviewCount.toLocaleString()})</a>
+            <a className="pdp-shot-qa-link" href="#0">Questions &amp; Answers{questionCount > 0 ? ` (${questionCount.toLocaleString()})` : ""}</a>
           </div>
 
           <div className="pdp-shot-rule" />
@@ -1798,7 +1836,7 @@ function ProductDetailPage({ product, onBack, onCustomize, onHome, onCategoryLan
             {pdpPromoText ? <div className="pdp-shot-promo-line">{pdpPromoText}</div> : null}
             <div className="pdp-shot-card-line">
               <CreditCard size={36} />
-              <span>Pay <b>$155.48</b> after <b>$25 OFF</b> your total qualifying purchase upon opening a new card. <HelpCircle size={13} /><br /><a href="#0">Apply for a Home Depot Consumer Card</a></span>
+              <span>Pay <b>${cardOfferPrice}</b> after <b>$25 OFF</b> your total qualifying purchase upon opening a new card. <HelpCircle size={13} /><br /><a href="#0">Apply for a Home Depot Consumer Card</a></span>
             </div>
           </div>
 
@@ -2171,7 +2209,7 @@ function ProductConfigurator({ product, onBack, onReturnToPdp, configuratorSchem
               <p>Brand: <a href="#0">{brand}</a></p>
               <p>Shown in: {selectedColor ? <b>{selectedColor.title}</b> : "Select a Color to Preview"}</p>
               {selectedPaint ? <p>Paired with: <b>{paintPairing.brand} {selectedPaint.name} {selectedPaint.code}</b></p> : null}
-              <p>Estimated Delivery Date: <b>May 18</b></p>
+              <p>Estimated Delivery Date: <b>{getEstimatedDeliveryLabel()}</b></p>
               <p>Based on your selections</p>
               <div className="hdc-side-price"><s>${originalDollars}.{originalCents}</s><b>{savingsPct ? `Save ${savingsPct}%` : ""}</b><strong>${saleDollars}.{saleCents}</strong><small>Price Includes Options</small></div>
             </div>
@@ -4662,14 +4700,30 @@ export default function App() {
   const saveProducts = async () => {
     setSaveStatus("Saving...");
     try {
+      let settingsToSave = mockupSettings;
+      try {
+        const latestRes = await fetch(FUNCTION_PRODUCTS_URL, { cache: "no-store" });
+        const latestPayload = latestRes.ok ? await latestRes.json() : null;
+        const latestList = Array.isArray(latestPayload) ? latestPayload : latestPayload?.products;
+        const latestSettings = Array.isArray(latestList) && latestList.length ? extractMockupSettings(latestPayload, latestList) : null;
+        if (latestSettings && settingsBaselineRef.current) {
+          const changes = diffSettings(settingsBaselineRef.current, mockupSettings);
+          const merged = JSON.parse(JSON.stringify(latestSettings));
+          changes.forEach(([path, value]) => setAtPath(merged, path, value));
+          settingsToSave = merged;
+        }
+      } catch {
+        // Fall back to local mockupSettings if pre-fetch fails.
+      }
       const res = await fetch(FUNCTION_PRODUCTS_URL, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(applyMockupSettingsToProducts(products, mockupSettings))
+        body: JSON.stringify(applyMockupSettingsToProducts(products, settingsToSave))
       });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(res.status === 413 ? "Images are too large to save. Try smaller images." : (payload.error || `Save failed (${res.status})`));
-      settingsBaselineRef.current = JSON.parse(JSON.stringify(mockupSettings));
+      settingsBaselineRef.current = JSON.parse(JSON.stringify(settingsToSave));
+      if (settingsToSave !== mockupSettings) setMockupSettings(settingsToSave);
       setSaveStatus(`Saved to Netlify Blobs${payload.count ? ` (${payload.count} products)` : ""}`);
       return true;
     } catch (error) {
@@ -4721,9 +4775,18 @@ export default function App() {
   };
 
   const findRouteProduct = (productModel) => {
-    const key = String(productModel || "").trim();
-    return products.find((product) => String(product.model || "").trim() === key)
-      || products.find((product) => !String(product.model || "").trim() && String(product.id) === key);
+    const rawKey = String(productModel || "").trim();
+    if (!rawKey) return undefined;
+    const key = rawKey === "535414-COPY" && !products.some((p) => String(p.model || "").trim() === "535414-COPY")
+      ? "535414-BEHR"
+      : rawKey;
+    if (!isPlaceholderModel(key)) {
+      const modelMatches = products.filter((product) => String(product.model || "").trim() === key);
+      if (modelMatches.length === 1) return modelMatches[0];
+    }
+    const idMatch = products.find((product) => String(product.id) === key);
+    if (idMatch) return idMatch;
+    return products.find((product) => String(product.model || "").trim() === key);
   };
 
   const openCategoryLandingPage = () => {
@@ -4784,6 +4847,10 @@ export default function App() {
 
     if (destination.startsWith("/")) {
       navigateToAppPath(destination);
+      if (normalizeAppPath(destination) === CATEGORY_GRID_PATH) {
+        showGridPage();
+        applyGridStateFromUrl(destination.match(/\?[^#]*/)?.[0] || "");
+      }
       scrollToPageTop();
       return;
     }
@@ -4793,7 +4860,7 @@ export default function App() {
 
   const openConfiguratorPage = (product) => {
     if (!product) return;
-    navigateToAppPath(getConfiguratorRoutePath(product));
+    navigateToAppPath(getConfiguratorRoutePath(product, products));
     setShowCategoryPage(false);
     setSelectedProductPage(null);
     setConfiguratorProductPage(product);
@@ -5035,7 +5102,7 @@ export default function App() {
 
   const openProductPage = (product) => {
     if (!product) return;
-    navigateToAppPath(getProductRoutePath(product));
+    navigateToAppPath(getProductRoutePath(product, products));
     setShowCategoryPage(false);
     setSelectedProductPage(product);
     setConfiguratorProductPage(null);
@@ -5103,9 +5170,9 @@ export default function App() {
     }
 
     const currentRouteKey = String(route.productModel || "").trim();
-    const latestRouteKey = getProductRouteKey(routeProduct);
+    const latestRouteKey = getProductRouteKey(routeProduct, products);
     if (latestRouteKey && latestRouteKey !== currentRouteKey) {
-      navigateToAppPath(route.type === "configurator" ? getConfiguratorRoutePath(routeProduct) : getProductRoutePath(routeProduct), { replace: true });
+      navigateToAppPath(route.type === "configurator" ? getConfiguratorRoutePath(routeProduct, products) : getProductRoutePath(routeProduct, products), { replace: true });
     }
 
     setShowCategoryPage(false);
@@ -5164,10 +5231,61 @@ export default function App() {
   return (
     <div className="hd-root">
       <style>{CSS}</style>
-      <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} openEditor={() => setEditorOpen(true)} compareCount={compare.size} onNavigate={(path) => navigateToAppPath(path)} activePath={normalizeAppPath(routePath)} />
+      <Header
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        onSearchSubmit={(query) => {
+          const cleanQuery = String(query || "").trim();
+          const onGrid = normalizeAppPath(routePath) === CATEGORY_GRID_PATH && !selectedProduct && !configuratorProduct && !showCategoryPage && !showHomePage && !showPaintPage;
+          const nextFilters = onGrid ? activeFilters : createEmptyActiveFilters();
+          const nextStoreToday = onGrid ? storeTodayOnly : false;
+          const nextFreeDelivery = onGrid ? freeDeliveryOnly : false;
+          const nextSort = onGrid ? sort : DEFAULT_GRID_SORT;
+          setActiveFilters(nextFilters);
+          setStoreTodayOnly(nextStoreToday);
+          setFreeDeliveryOnly(nextFreeDelivery);
+          setSort(nextSort);
+          setSearchQuery(cleanQuery);
+          navigateToAppPath(getGridRoutePathFromState({
+            activeFilters: nextFilters,
+            storeTodayOnly: nextStoreToday,
+            freeDeliveryOnly: nextFreeDelivery,
+            searchQuery: cleanQuery,
+            sort: nextSort
+          }));
+          showGridPage();
+          scrollToPageTop();
+        }}
+        openEditor={() => setEditorOpen(true)}
+        compareCount={compare.size}
+        onNavigate={(path) => {
+          navigateToAppPath(path);
+          if (normalizeAppPath(path) === CATEGORY_GRID_PATH) {
+            showGridPage();
+            applyGridStateFromUrl(String(path || "").match(/\?[^#]*/)?.[0] || "");
+          }
+          scrollToPageTop();
+        }}
+        activePath={normalizeAppPath(routePath)}
+      />
       <main className={showHomePage ? "page hd-category-landing-shell hd-home-page-shell" : showPaintPage ? "page hd-category-landing-shell hd-paint-page-shell" : selectedProduct || configuratorProduct ? "page" : showCategoryPage ? "page hd-category-landing-shell" : "page category-screenshot-page"}>
         {showHomePage ? (
-          <HomePage products={products} settings={mockupSettings.homePage} imgSrc={imgSrc} onNavigate={(path) => { navigateToAppPath(path); scrollToPageTop(); }} onOpenProduct={openProductPage} onCategoryFilter={openCategoryGridPageWithFilter} onBannerClick={(url) => { openPaintBannerLink(url); scrollToPageTop(); }} />
+          <HomePage
+            products={products}
+            settings={mockupSettings.homePage}
+            imgSrc={imgSrc}
+            onNavigate={(path) => {
+              navigateToAppPath(path);
+              if (normalizeAppPath(path) === CATEGORY_GRID_PATH) {
+                showGridPage();
+                applyGridStateFromUrl(String(path || "").match(/\?[^#]*/)?.[0] || "");
+              }
+              scrollToPageTop();
+            }}
+            onOpenProduct={openProductPage}
+            onCategoryFilter={openCategoryGridPageWithFilter}
+            onBannerClick={(url) => { openPaintBannerLink(url); scrollToPageTop(); }}
+          />
         ) : showPaintPage ? (
           <PaintCategoryPage settings={mockupSettings.paintPage} onBannerClick={openPaintBannerLink} imgSrc={imgSrc} onHome={goHome} />
         ) : configuratorProduct ? (
@@ -5299,8 +5417,12 @@ button { cursor: pointer; }
 .heart-button { border: 0; background: transparent; color: #666; }
 .liked { fill: #f96302; color: #f96302; }
 .rating { margin-top: 8px; display: flex; align-items: center; gap: 4px; font-size: 12px; color: #555; }
-.stars { display: flex; color: #f96302; }
-.filled-star { fill: #f96302; }
+.stars { display: flex; align-items: center; gap: 1px; color: #f96302; }
+.rating-star-wrap { position: relative; width: 13px; height: 13px; display: inline-block; flex: 0 0 13px; }
+.rating-star-wrap .empty-star, .rating-star-wrap .filled-star { position: absolute; inset: 0; }
+.empty-star { color: #ddd; fill: #ddd; }
+.rating-star-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+.filled-star { color: #f96302; fill: #f96302; }
 .model { margin-top: 4px; color: #666; font-size: 11px; font-weight: 600; }
 .product-title { font-size: 14px; font-weight: 400; line-height: 1.3; min-height: 64px; margin: 8px 0 0; }
 .clickable-title { cursor: pointer; }
