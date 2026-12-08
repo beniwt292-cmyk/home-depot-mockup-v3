@@ -2969,6 +2969,23 @@ function useModalBehavior(onClose, selector) {
   }, []);
 }
 
+// List [path, value] leaves that differ between two settings objects.
+function diffSettings(before, after, path = []) {
+  if (after && typeof after === "object" && !Array.isArray(after) && before && typeof before === "object" && !Array.isArray(before)) {
+    return Object.keys(after).flatMap((key) => diffSettings(before[key], after[key], [...path, key]));
+  }
+  return JSON.stringify(before) === JSON.stringify(after) ? [] : [[path, after]];
+}
+
+function setAtPath(target, path, value) {
+  let node = target;
+  path.slice(0, -1).forEach((key) => {
+    if (!node[key] || typeof node[key] !== "object") node[key] = {};
+    node = node[key];
+  });
+  node[path[path.length - 1]] = value;
+}
+
 function EditorPanel({ products, displayProducts, editorMode = "grid", setProducts, onClose, saveProducts, saveStatus, reloadProducts, placeholderNonBordered, setPlaceholderNonBordered, mockupSettings, setMockupSettings, bannerPresets = [], bannerPresetStatus = "", saveBannerPreset, loadBannerPreset, deleteBannerPreset, renameBannerPreset, reloadBannerPresets }) {
   useModalBehavior(onClose, ".editor-panel");
   const [newPresetName, setNewPresetName] = useState("");
@@ -4420,6 +4437,7 @@ function CategoryLandingPage({ products = [], onHome, onShopGrid, onCategoryLink
 export default function App() {
   const [products, setProducts] = useState([]);
   const [mockupSettings, setMockupSettings] = useState(DEFAULT_MOCKUP_SETTINGS);
+  const settingsBaselineRef = useRef(null);
   const initialGridUrlState = useMemo(() => readGridUrlState(getCurrentAppSearch()), []);
   const [searchQuery, setSearchQuery] = useState(initialGridUrlState.searchQuery);
   const [sort, setSort] = useState(initialGridUrlState.sort);
@@ -4574,6 +4592,7 @@ export default function App() {
       const loadedSettings = extractMockupSettings(data, productList);
 
       if (loadedSettings) setMockupSettings(loadedSettings);
+      settingsBaselineRef.current = JSON.parse(JSON.stringify(loadedSettings || mergeMockupSettings({})));
 
       setProducts(migrateRollerConfiguratorOnce(migrateDrillFreeMountOptionsOnce(productList)));
 
@@ -4617,11 +4636,20 @@ export default function App() {
         const latestPayload = latestRes.ok ? await latestRes.json() : null;
         const latest = Array.isArray(latestPayload) ? latestPayload : latestPayload?.products;
         if (!Array.isArray(latest) || !latest.length) return;
+        // Only push the fields this tab actually changed. Writing the whole
+        // settings object let an older open tab wipe out banners saved elsewhere.
+        const baseline = settingsBaselineRef.current;
+        const changes = baseline ? diffSettings(baseline, mockupSettings) : [];
+        if (!changes.length) return;
+        const latestSettings = extractMockupSettings(latestPayload, latest) || mockupSettings;
+        const merged = JSON.parse(JSON.stringify(latestSettings));
+        changes.forEach(([path, value]) => setAtPath(merged, path, value));
         const saveRes = await fetch(FUNCTION_PRODUCTS_URL, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(applyMockupSettingsToProducts(latest, mockupSettings))
+          body: JSON.stringify(applyMockupSettingsToProducts(latest, merged))
         });
+        if (saveRes.ok) settingsBaselineRef.current = JSON.parse(JSON.stringify(mockupSettings));
         if (!saveRes.ok) throw new Error(saveRes.status === 413 ? "Images are too large to save. Try smaller images." : `Save failed (${saveRes.status})`);
       } catch (error) {
         console.error("Could not auto-save mockup settings", error);
@@ -4641,6 +4669,7 @@ export default function App() {
       });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(res.status === 413 ? "Images are too large to save. Try smaller images." : (payload.error || `Save failed (${res.status})`));
+      settingsBaselineRef.current = JSON.parse(JSON.stringify(mockupSettings));
       setSaveStatus(`Saved to Netlify Blobs${payload.count ? ` (${payload.count} products)` : ""}`);
       return true;
     } catch (error) {
