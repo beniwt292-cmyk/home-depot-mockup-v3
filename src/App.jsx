@@ -3150,7 +3150,19 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
 
   const handleEditorSave = async () => {
     const saved = await saveProducts();
-    if (saved !== false) setEditedProductIds(new Set());
+    if (saved !== false) {
+      setEditedProductIds(new Set());
+      setHasUnsavedChanges(false);
+    }
+  };
+
+  const handleEditorReload = async () => {
+    if (hasUnsavedChanges && !window.confirm("Discard unsaved changes and reload the saved data?")) {
+      return;
+    }
+    await reloadProducts();
+    setEditedProductIds(new Set());
+    setHasUnsavedChanges(false);
   };
 
   const toggleExpandedProduct = (id) => {
@@ -3969,8 +3981,9 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
             </div>
             <div className="editor-actions editor-actions-enhanced">
               <button onClick={handleEditorSave} className="save-action"><Save size={16} /> Save Program Data</button>
-              <button onClick={reloadProducts} className="secondary-action"><RotateCcw size={16} /> Reload</button>
+              <button onClick={handleEditorReload} className="secondary-action"><RotateCcw size={16} /> Reload</button>
               <button type="button" onClick={resetActiveConfiguratorSchema} className="secondary-action" disabled={!activeConfiguratorProduct}><RotateCcw size={16} /> Reset Product Defaults</button>
+              {hasUnsavedChanges ? <span className="editor-unsaved-badge">Unsaved changes</span> : null}
               {saveStatus && <span className="save-status">{saveStatus}</span>}
             </div>
           </div>
@@ -4029,7 +4042,8 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
             {!isProductEditor && <button onClick={expandVisibleProducts} className="secondary-action"><ChevronDown size={16} /> Expand All</button>}
             {!isProductEditor && <button onClick={collapseVisibleProducts} className="secondary-action editor-collapse-action"><ChevronDown size={16} /> Collapse All</button>}
             <button onClick={handleEditorSave} className="save-action"><Save size={16} /> Save Program Data</button>
-            <button onClick={reloadProducts} className="secondary-action"><RotateCcw size={16} /> Reload</button>
+            <button onClick={handleEditorReload} className="secondary-action"><RotateCcw size={16} /> Reload</button>
+            {hasUnsavedChanges ? <span className="editor-unsaved-badge">Unsaved changes</span> : null}
             {saveStatus && <span className="save-status">{saveStatus}</span>}
           </div>
           {!isProductEditor ? (
