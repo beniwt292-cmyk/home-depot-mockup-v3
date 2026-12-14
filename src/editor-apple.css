@@ -1019,7 +1019,12 @@
   color: #ffffff !important;
 }
 
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-url-list {
+  counter-reset: carousel-item;
+}
+
 #root .editor-overlay .editor-section-card-gallery .editor-gallery-url-row {
+  counter-increment: carousel-item;
   grid-template-columns: 26px 52px minmax(0, 1fr) 30px !important;
   align-items: center !important;
   gap: 10px !important;
@@ -1053,32 +1058,58 @@
   border: 1px solid rgba(0, 0, 0, 0.06) !important;
 }
 
+/* Read-only numbered carousel image labels (no rename input) */
 #root .editor-overlay .editor-fields .editor-gallery-row-main input.editor-gallery-name-input {
-  height: 30px !important;
-  margin: 0 !important;
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  border-radius: 8px !important;
-  padding: 0 6px !important;
+  display: none !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main:not(:has(.editor-gallery-row-name)) .editor-gallery-row-title::before {
+  content: "Carousel Image " counter(carousel-item);
   font-size: 13px !important;
   font-weight: 600 !important;
   color: #1d1d1f !important;
-  box-shadow: none !important;
+  line-height: 1.35 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 
-#root .editor-overlay .editor-fields .editor-gallery-row-main input.editor-gallery-name-input:hover {
-  background: #f2f2f7 !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 6px 10px !important;
 }
 
-#root .editor-overlay .editor-fields .editor-gallery-row-main input.editor-gallery-name-input:focus {
-  background: #ffffff !important;
-  border-color: #f96302 !important;
-  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.14) !important;
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) .editor-gallery-row-name {
+  grid-row: 1 !important;
+  grid-column: 1 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1d1d1f !important;
+  line-height: 1.35 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 
-#root .editor-overlay .editor-fields .editor-gallery-row-main .editor-gallery-row-name {
-  padding-left: 6px;
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) .editor-gallery-row-name::before {
+  content: counter(carousel-item) ". ";
+  color: #6e6e73;
+  font-variant-numeric: tabular-nums;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) .editor-gallery-row-title {
+  grid-row: 1 !important;
+  grid-column: 2 !important;
+  justify-content: flex-end !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) > input,
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) > .editor-gallery-row-buttons {
+  grid-column: 1 / -1 !important;
 }
 
 /* Color-code empty vs ready carousel rows automatically */
