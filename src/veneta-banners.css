@@ -60,16 +60,17 @@
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-image {
   background: #000;
-  height: auto;
-  max-height: 320px;
-  flex: 0 0 auto;
+  height: 242px;
+  max-height: none;
+  flex: 0 0 242px;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-image img {
   width: 100%;
-  height: auto;
-  max-height: 320px;
-  object-fit: contain;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) > span {
