@@ -61,7 +61,7 @@ export const DEFAULT_HOME_PAGE_SETTINGS = {
     tileImagePosY: 50,
     brand: "VENETA",
     logoUrl: "/veneta-logo.svg",
-    headline: "DARKER ROOMS, BETTER SLEEP — DESIGNER ROLLER SHADES",
+    headline: "DARKER ROOMS, BETTER SLEEP",
     subhead: "Custom Room Darkening Roller Shades",
     ctaText: "Shop Now",
     ctaUrl: "/window-treatments/product/535415",
@@ -88,8 +88,8 @@ export function mergeHomePageSettings(value) {
   };
 }
 
-const RECENTLY_VIEWED_MODELS = ["10793478808588", "535414-BEHR", "535415", "534305", "706321"];
-const FEATURED_SHELF_MODELS = ["535414-BEHR", "535415-BEHR", "535406", "534305", "524531", "505214"];
+const RECENTLY_VIEWED_MODELS = ["10793478808588", "535414-BEHR", "535415", "534305", "535406"];
+const FEATURED_SHELF_MODELS = ["535414-BEHR", "535415-BEHR", "535406", "534305", "534896", "501914"];
 const SHELF_TABS = [
   { label: "All", category: "" },
   { label: "Roller Shades", category: "Roller Shades" },
@@ -529,7 +529,7 @@ export default function HomePage({
                 <p>Select Shutters &amp; Wood Blinds</p>
               </div>
               <div className="hd-home-dotd-thumb">
-                {imgShutter ? <img src={imgSrc(imgShutter)} alt="" /> : <Blinds size={44} />}
+                {imgFauxWood ? <img src={imgSrc(imgFauxWood)} alt="" /> : <Blinds size={44} />}
               </div>
             </div>
             <div className="hd-home-dotd-tab is-orange">Coming This Week</div>
@@ -743,7 +743,7 @@ export default function HomePage({
         </div>
         <div className="hd-home-services-copy">
           <h2>WINDOW TREATMENT INSTALLATION</h2>
-          <p>Reliable Pros When You Need It — Free In-Home Measure Available</p>
+          <p>Reliable Pros When You Need It. Free In-Home Measure Available.</p>
         </div>
         <button type="button" className="hd-home-services-cta">Get Started</button>
       </section>
@@ -753,7 +753,7 @@ export default function HomePage({
         <article className="hd-home-info-card is-link" onClick={go("/window-treatments/product/535414-BEHR")} role="link">
           <h4>Free Fabric Swatches &amp; Color Samples</h4>
           <div className="hd-home-info-media">
-            {imgBehr ? <img src={imgSrc(imgBehr)} alt="Free swatches" /> : <Palette size={44} />}
+            {imgRollerLight ? <img src={imgSrc(imgRollerLight)} alt="Free swatches" /> : <Palette size={44} />}
           </div>
           <h5>See Colors in Your Room&apos;s Light</h5>
           <p>Order up to 10 free VENETA roller, cellular, and faux wood samples delivered right to your door.</p>
@@ -762,7 +762,7 @@ export default function HomePage({
         <article className="hd-home-info-card is-link" onClick={go("/window-treatments")} role="link">
           <h4>Leave Your Next Project to Us</h4>
           <div className="hd-home-info-media">
-            {imgShutter ? <img src={imgSrc(imgShutter)} alt="Professional installation" /> : <Ruler size={44} />}
+            {imgBanded ? <img src={imgSrc(imgBanded)} alt="Professional installation" /> : <Ruler size={44} />}
           </div>
           <h5>Professional Measure &amp; Installation</h5>
           <p>Get the job done right. The Home Depot adds peace of mind to every custom window treatment project.</p>
@@ -802,12 +802,51 @@ const HOME_CSS = `
   --hd-green: #0b4d2c;
   --hd-radius: 8px;
   font-family: var(--hd-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   color: #1f1f1f;
   max-width: 1260px;
   margin: 0 auto;
   padding: 6px 0 56px;
 }
-.hd-home-page button { font-family: inherit; }
+.hd-root .hd-home-page,
+.hd-root .hd-home-page * { font-family: var(--hd-sans); }
+.hd-root .hd-home-page .hd-home-hero-brand-text,
+.hd-root .hd-home-page .hd-home-hero-main-copy h2,
+.hd-root .hd-home-page .hd-home-side-eyebrow,
+.hd-root .hd-home-page .hd-home-hero-side-copy h2,
+.hd-root .hd-home-page .hd-home-side-perk strong,
+.hd-root .hd-home-page .hd-home-strip-brand strong,
+.hd-root .hd-home-page .hd-home-strip-copy h2,
+.hd-root .hd-home-page .hd-home-promo-overlay h2,
+.hd-root .hd-home-page .hd-home-dotd-title,
+.hd-root .hd-home-page .hd-home-dotd-upto,
+.hd-root .hd-home-page .hd-home-dotd-copy strong,
+.hd-root .hd-home-page .hd-home-dotd-copy strong em,
+.hd-root .hd-home-page .hd-home-daily-badge,
+.hd-root .hd-home-page .hd-home-daily-badge span,
+.hd-root .hd-home-page .hd-home-daily-badge strong,
+.hd-root .hd-home-page .hd-home-green-head h2,
+.hd-root .hd-home-page .hd-home-shelf-flag,
+.hd-root .hd-home-page .hd-home-shelf-flag strong,
+.hd-root .hd-home-page .hd-home-orange-card-copy h2,
+.hd-root .hd-home-page .hd-home-sbotw-badge,
+.hd-root .hd-home-page .hd-home-sbotw-badge span,
+.hd-root .hd-home-page .hd-home-sbotw-badge strong,
+.hd-root .hd-home-page .hd-home-sbotw-badge small,
+.hd-root .hd-home-page .hd-home-credit-mini,
+.hd-root .hd-home-page .hd-home-credit-mini strong,
+.hd-root .hd-home-page .hd-home-credit-mini span,
+.hd-root .hd-home-page .hd-home-express-headline,
+.hd-root .hd-home-page .hd-home-express-headline span,
+.hd-root .hd-home-page .hd-home-services-lockup strong,
+.hd-root .hd-home-page .hd-home-services-copy h2,
+.hd-root .hd-home-page .hd-home-credit-box,
+.hd-root .hd-home-page .hd-home-credit-box strong,
+.hd-root .hd-home-page .hd-home-credit-box span,
+.hd-root .hd-home-page .hd-home-credit-box small {
+  font-family: var(--hd-display);
+}
 .hd-home-page .is-link,
 .hd-home-rv-card,
 .hd-home-shelf-card { cursor: pointer; }
@@ -823,7 +862,7 @@ const HOME_CSS = `
   background: var(--hd-orange);
   color: #fff;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: background .15s ease;
@@ -840,7 +879,7 @@ const HOME_CSS = `
   background: #141414;
   color: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .2px;
   cursor: pointer;
   white-space: nowrap;
@@ -923,7 +962,7 @@ const HOME_CSS = `
 .hd-home-cobrand img { display: block; width: auto; }
 .hd-home-cobrand-behr { height: 18px; }
 .hd-home-cobrand-veneta { height: 14px; }
-.hd-home-cobrand-x { font-size: 14px; font-weight: 800; color: #111; line-height: 1; }
+.hd-home-cobrand-x { font-size: 14px; font-weight: 700; color: #111; line-height: 1; }
 .hd-home-hero-logo {
   max-width: 120px;
   max-height: 28px;
@@ -940,9 +979,9 @@ const HOME_CSS = `
 .hd-home-hero-main-copy h2 {
   margin: 0;
   font-family: var(--hd-display);
-  font-size: 46px;
+  font-size: 42px;
   line-height: .94;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -.2px;
   text-transform: uppercase;
   color: #fff;
@@ -1002,7 +1041,7 @@ const HOME_CSS = `
 .hd-home-side-eyebrow {
   font-family: var(--hd-display);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .5px;
   color: #d8f2e2;
   line-height: 1;
@@ -1010,9 +1049,9 @@ const HOME_CSS = `
 .hd-home-hero-side-copy h2 {
   margin: 0;
   font-family: var(--hd-display);
-  font-size: 46px;
+  font-size: 42px;
   line-height: .94;
-  font-weight: 800;
+  font-weight: 700;
   color: #fff;
 }
 .hd-home-side-sub {
@@ -1103,7 +1142,7 @@ const HOME_CSS = `
 .hd-home-strip-brand strong {
   font-family: var(--hd-display);
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
   color: #111;
 }
 .hd-home-strip-copy {
@@ -1113,9 +1152,9 @@ const HOME_CSS = `
 .hd-home-strip-copy h2 {
   margin: 0;
   font-family: var(--hd-display);
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.05;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: .2px;
   text-transform: uppercase;
   color: #111;
@@ -1135,7 +1174,7 @@ const HOME_CSS = `
   background: transparent;
   padding: 0 0 2px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: #111;
   cursor: pointer;
   white-space: nowrap;
@@ -1202,9 +1241,9 @@ const HOME_CSS = `
 .hd-home-promo-overlay h2 {
   margin: 0;
   font-family: var(--hd-display);
-  font-size: 32px;
+  font-size: 30px;
   line-height: .98;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   color: #fff;
 }
@@ -1237,7 +1276,7 @@ const HOME_CSS = `
   background: rgba(168, 18, 25, .92);
   color: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   cursor: pointer;
   transition: transform .12s ease, background .12s ease;
@@ -1260,7 +1299,7 @@ const HOME_CSS = `
   margin: 0;
   font-family: var(--hd-sans);
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   color: #1f1f1f;
   letter-spacing: -.1px;
 }
@@ -1276,8 +1315,8 @@ const HOME_CSS = `
   margin: 0;
   font-family: var(--hd-display);
   font-style: italic;
-  font-size: 32px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 700;
   line-height: 1;
   color: #111;
   letter-spacing: -.2px;
@@ -1321,7 +1360,7 @@ const HOME_CSS = `
   display: block;
   font-family: var(--hd-display);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   opacity: .9;
 }
@@ -1330,20 +1369,20 @@ const HOME_CSS = `
   align-items: baseline;
   gap: 3px;
   font-family: var(--hd-display);
-  font-size: 40px;
+  font-size: 36px;
   line-height: .95;
-  font-weight: 800;
+  font-weight: 700;
 }
 .hd-home-dotd-copy strong em {
   font-style: normal;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .hd-home-dotd-copy p {
   margin: 4px 0 0;
   font-size: 12px;
   line-height: 1.25;
-  font-weight: 600;
+  font-weight: 500;
 }
 .hd-home-dotd-thumb {
   width: 104px;
@@ -1365,7 +1404,7 @@ const HOME_CSS = `
   text-align: center;
   padding: 4px 8px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .2px;
 }
 .hd-home-dotd-tab.is-white {
@@ -1407,7 +1446,7 @@ const HOME_CSS = `
   background: #0d6e6e;
   color: #fff;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
 }
 .hd-home-rv-image {
@@ -1437,7 +1476,7 @@ const HOME_CSS = `
   overflow: hidden;
   min-height: 32px;
 }
-.hd-home-rv-title b { color: #111; }
+.hd-home-rv-title b { color: #111; font-weight: 600; }
 .hd-home-rating {
   display: flex;
   align-items: center;
@@ -1471,7 +1510,7 @@ const HOME_CSS = `
   background: #fff;
   color: var(--hd-orange);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .hd-home-add-cart:hover {
@@ -1497,7 +1536,7 @@ const HOME_CSS = `
   margin: 0 0 4px;
   font-size: 16px;
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 600;
   color: #111;
 }
 .hd-home-daily-top p {
@@ -1518,7 +1557,7 @@ const HOME_CSS = `
   line-height: .95;
 }
 .hd-home-daily-badge span { font-size: 11px; font-weight: 700; color: var(--hd-orange); }
-.hd-home-daily-badge strong { font-size: 15px; font-weight: 800; color: #111; }
+.hd-home-daily-badge strong { font-size: 15px; font-weight: 700; color: #111; }
 .hd-home-daily-timer {
   display: inline-flex;
   align-items: center;
@@ -1573,7 +1612,7 @@ const HOME_CSS = `
   background: var(--hd-orange);
   color: #fff;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .hd-home-daily-cta:hover { background: var(--hd-orange-dark); }
@@ -1595,8 +1634,8 @@ const HOME_CSS = `
 .hd-home-green-head h2 {
   margin: 0;
   font-family: var(--hd-display);
-  font-size: 26px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 600;
   letter-spacing: .3px;
   color: #fff;
   text-transform: uppercase;
@@ -1654,7 +1693,7 @@ const HOME_CSS = `
   font-weight: 700;
   line-height: 1;
 }
-.hd-home-shelf-flag strong { font-size: 13px; font-weight: 800; }
+.hd-home-shelf-flag strong { font-size: 13px; font-weight: 700; }
 .hd-home-shelf-image {
   aspect-ratio: 1 / 1;
   border-radius: 4px;
@@ -1682,7 +1721,7 @@ const HOME_CSS = `
   overflow: hidden;
   min-height: 31px;
 }
-.hd-home-shelf-title b { color: #111; }
+.hd-home-shelf-title b { color: #111; font-weight: 600; }
 .hd-home-shelf-price-row {
   display: flex;
   align-items: baseline;
@@ -1721,7 +1760,7 @@ const HOME_CSS = `
 .hd-home-essentials h3 {
   margin: 8px 0 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: #1f1f1f;
 }
 .hd-home-essentials article:hover h3 { text-decoration: underline; }
@@ -1759,9 +1798,9 @@ const HOME_CSS = `
 .hd-home-orange-card-copy h2 {
   margin: 0;
   font-family: var(--hd-display);
-  font-size: 32px;
+  font-size: 29px;
   line-height: .98;
-  font-weight: 800;
+  font-weight: 600;
   color: #fff;
 }
 .hd-home-orange-card-copy p {
@@ -1802,7 +1841,7 @@ const HOME_CSS = `
   line-height: .95;
 }
 .hd-home-sbotw-badge span { font-size: 10px; font-weight: 700; }
-.hd-home-sbotw-badge strong { font-size: 16px; font-weight: 800; }
+.hd-home-sbotw-badge strong { font-size: 16px; font-weight: 700; }
 .hd-home-sbotw-badge small { font-size: 8px; font-weight: 700; }
 .hd-home-orange-card-visual.is-credit {
   background: rgba(20, 20, 20, .18);
@@ -1819,8 +1858,8 @@ const HOME_CSS = `
   font-family: var(--hd-display);
   line-height: 1;
 }
-.hd-home-credit-mini strong { font-size: 24px; font-weight: 800; color: #111; }
-.hd-home-credit-mini span { font-size: 11px; font-weight: 800; letter-spacing: .4px; }
+.hd-home-credit-mini strong { font-size: 24px; font-weight: 700; color: #111; }
+.hd-home-credit-mini span { font-size: 11px; font-weight: 700; letter-spacing: .4px; }
 
 /* ==================== EXPRESS DELIVERY STRIP ==================== */
 .hd-home-express {
@@ -1849,8 +1888,8 @@ const HOME_CSS = `
   gap: 6px;
   font-family: var(--hd-display);
   font-style: italic;
-  font-size: 32px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 700;
   line-height: 1;
 }
 .hd-home-express-headline .is-white { color: #fff; }
@@ -1878,7 +1917,7 @@ const HOME_CSS = `
   background: #fff;
   color: #222;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
   transition: border-color .15s ease, box-shadow .15s ease;
@@ -1924,7 +1963,7 @@ const HOME_CSS = `
   display: block;
   font-family: var(--hd-display);
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 .hd-home-services-lockup span {
@@ -1938,8 +1977,8 @@ const HOME_CSS = `
 .hd-home-services-copy h2 {
   margin: 0;
   font-family: var(--hd-display);
-  font-size: 28px;
-  font-weight: 800;
+  font-size: 25px;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: .3px;
 }
@@ -1955,7 +1994,7 @@ const HOME_CSS = `
   background: transparent;
   color: #fff;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1981,7 +2020,7 @@ const HOME_CSS = `
 .hd-home-info-card h4 {
   margin: 0 0 10px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: #111;
 }
 .hd-home-info-media {
@@ -2024,8 +2063,8 @@ const HOME_CSS = `
   font-family: var(--hd-display);
   line-height: .95;
 }
-.hd-home-credit-box strong { font-size: 42px; font-weight: 800; }
-.hd-home-credit-box span { font-size: 14px; font-weight: 800; }
+.hd-home-credit-box strong { font-size: 42px; font-weight: 700; }
+.hd-home-credit-box span { font-size: 14px; font-weight: 700; }
 .hd-home-credit-box small { font-size: 10px; font-weight: 700; letter-spacing: .4px; }
 .hd-home-credit-card-badge {
   display: flex;
@@ -2038,13 +2077,13 @@ const HOME_CSS = `
   border: 1px solid #e6d6c8;
   color: #1f1f1f;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .hd-home-credit-card-badge svg { color: var(--hd-orange); }
 .hd-home-info-card h5 {
   margin: 0 0 6px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: #1f1f1f;
 }
 .hd-home-info-card p {
