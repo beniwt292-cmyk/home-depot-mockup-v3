@@ -1,0 +1,1752 @@
+/* === Apple-clean Mockup Editor design system (scoped strictly to .editor-overlay) === */
+
+#root .editor-overlay {
+  background: rgba(15, 23, 42, 0.24) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  align-items: stretch !important;
+}
+
+#root .editor-overlay .editor-panel {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f5f5f7 !important;
+  width: min(920px, 100%) !important;
+  height: 100% !important;
+  max-height: 100vh !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: -16px 0 48px rgba(0, 0, 0, 0.14) !important;
+}
+
+#root .editor-overlay .editor-panel.editor-panel-product {
+  width: min(860px, 100%) !important;
+}
+
+#root .editor-overlay .editor-panel.category-editor-panel {
+  width: min(900px, 100%) !important;
+  height: 100% !important;
+  max-height: 100vh !important;
+}
+
+/* Compact frosted-glass sticky header & toolbar */
+#root .editor-overlay .editor-sticky-top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  background: rgba(245, 245, 247, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 4px 16px rgba(0, 0, 0, 0.035) !important;
+}
+
+#root .editor-overlay .editor-header {
+  position: static !important;
+  top: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 0 !important;
+  padding: 18px 26px 10px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+}
+
+#root .editor-overlay .editor-kicker {
+  color: #f96302 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-bottom: 3px !important;
+}
+
+#root .editor-overlay .editor-header h2 {
+  margin: 0 0 4px !important;
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.16 !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .editor-header p {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 680px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.42 !important;
+  color: #6e6e73 !important;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+#root .editor-overlay .editor-header > button {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  flex: 0 0 32px !important;
+  border-radius: 999px !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: #3a3a3c !important;
+  border: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+#root .editor-overlay .editor-header > button svg {
+  width: 18px;
+  height: 18px;
+}
+
+#root .editor-overlay .editor-header > button:hover {
+  background: rgba(0, 0, 0, 0.11) !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .editor-header > button:active {
+  transform: scale(0.95);
+}
+
+#root .editor-overlay .editor-actions,
+#root .editor-overlay .editor-actions.editor-actions-enhanced {
+  position: static !important;
+  top: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 26px 14px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#root .editor-overlay .editor-actions > button,
+#root .editor-overlay .editor-actions.editor-actions-enhanced > button {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+#root .editor-overlay .editor-actions > button svg {
+  width: 15px;
+  height: 15px;
+}
+
+#root .editor-overlay .editor-actions > button:active,
+#root .editor-overlay .banner-preset-toolbar-actions button:active,
+#root .editor-overlay .banner-preset-actions button:active {
+  transform: scale(0.98);
+}
+
+/* Primary Save CTA: singular Home Depot orange accent */
+#root .editor-overlay .editor-panel .save-action {
+  background: #f96302 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 1px 2px rgba(249, 99, 2, 0.24) !important;
+}
+
+#root .editor-overlay .editor-panel .save-action:hover {
+  background: #e25800 !important;
+}
+
+/* Add Product CTA: crisp Apple ink pill so Save remains the sole primary orange button */
+#root .editor-overlay .editor-panel .orange-action,
+#root .editor-overlay .editor-panel .add-product-action {
+  background: #1d1d1f !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14) !important;
+}
+
+#root .editor-overlay .editor-panel .orange-action:hover,
+#root .editor-overlay .editor-panel .add-product-action:hover {
+  background: #333336 !important;
+}
+
+/* Secondary actions: clean white hairline pills */
+#root .editor-overlay .editor-panel .secondary-action {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+#root .editor-overlay .editor-panel .secondary-action:hover:not(:disabled) {
+  background: #f0f0f5 !important;
+  border-color: rgba(0, 0, 0, 0.16) !important;
+}
+
+#root .editor-overlay .editor-panel .secondary-action:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+/* Spotlight-style search pill */
+#root .editor-overlay .editor-search-shell {
+  height: 34px !important;
+  min-height: 34px !important;
+  border-radius: 999px !important;
+  background: rgba(0, 0, 0, 0.055) !important;
+  border: 1px solid transparent !important;
+  padding: 0 8px 0 12px !important;
+  flex: 1 1 200px !important;
+  min-width: 170px !important;
+  max-width: 280px !important;
+  box-shadow: none !important;
+  gap: 7px !important;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#root .editor-overlay .editor-search-shell svg {
+  color: #6e6e73 !important;
+  flex: 0 0 auto;
+}
+
+#root .editor-overlay .editor-search-shell input {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #1d1d1f !important;
+  background: transparent !important;
+}
+
+#root .editor-overlay .editor-search-shell input::placeholder {
+  color: #86868b !important;
+}
+
+#root .editor-overlay .editor-search-shell:focus-within {
+  background: #ffffff !important;
+  border-color: rgba(249, 99, 2, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.13) !important;
+}
+
+#root .editor-overlay .editor-unsaved-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  background: #fff5e6 !important;
+  color: #b54708 !important;
+  border: 1px solid rgba(217, 119, 6, 0.25) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+#root .editor-overlay .editor-unsaved-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f96302;
+}
+
+#root .editor-overlay .editor-panel .save-status {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #6e6e73 !important;
+}
+
+/* Native iOS-proportioned toggle switches inside the editor */
+#root .editor-overlay .editor-panel .apple-switch {
+  width: 44px !important;
+  height: 26px !important;
+  min-width: 44px !important;
+  flex: 0 0 44px !important;
+}
+
+#root .editor-overlay .editor-panel .apple-switch i {
+  background: rgba(120, 120, 128, 0.28) !important;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08) !important;
+}
+
+#root .editor-overlay .editor-panel .apple-switch i::after {
+  width: 22px !important;
+  height: 22px !important;
+  left: 2px !important;
+  top: 2px !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(0, 0, 0, 0.10) !important;
+}
+
+#root .editor-overlay .editor-panel .apple-switch input:checked + i {
+  background: #34c759 !important;
+}
+
+#root .editor-overlay .editor-panel .apple-switch input:checked + i::after {
+  transform: translateX(18px) !important;
+}
+
+/* Compact Reference Products Only bar */
+#root .editor-overlay .editor-reference-mode-wrap {
+  padding: 0 26px 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+#root .editor-overlay .editor-reference-mode-card {
+  display: grid !important;
+  grid-template-columns: 30px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 11px !important;
+  min-height: 44px !important;
+  padding: 8px 14px !important;
+  border-radius: 13px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025) !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#root .editor-overlay .editor-reference-mode-card.active {
+  border-color: rgba(52, 199, 89, 0.36) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5fcf7 100%) !important;
+}
+
+#root .editor-overlay .editor-reference-mode-icon {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 9px !important;
+  background: #f2f2f7 !important;
+  color: #3a3a3c !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+#root .editor-overlay .editor-reference-mode-card.active .editor-reference-mode-icon {
+  background: #e8f8ee !important;
+  color: #137333 !important;
+}
+
+#root .editor-overlay .editor-reference-mode-copy {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  gap: 2px 8px !important;
+  min-width: 0;
+}
+
+#root .editor-overlay .editor-reference-mode-copy strong {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1d1d1f !important;
+  letter-spacing: -0.01em;
+}
+
+#root .editor-overlay .editor-reference-mode-copy span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+  line-height: 1.3 !important;
+}
+
+/* Editor list & product cards (Grid, Product, Configurator) */
+#root .editor-overlay .editor-list,
+#root .editor-overlay .editor-list.editor-list-product {
+  padding: 18px 26px 38px !important;
+  display: grid !important;
+  gap: 12px !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card,
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-compact,
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded {
+  display: block !important;
+  padding: 0 !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(0, 0, 0, 0.065) !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 14px rgba(0, 0, 0, 0.025) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card::before {
+  display: none !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-compact:hover,
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded:hover {
+  border-color: rgba(0, 0, 0, 0.11) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 8px 22px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Fix wide empty gap between product name and right-side Border toggle */
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-compact .editor-compact-summary,
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary,
+#root .editor-overlay.editor-overlay-product .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary {
+  display: grid !important;
+  grid-template-columns: 72px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 16px 18px !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+#root .editor-overlay.editor-overlay-product .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary.config-product-summary {
+  grid-template-columns: 72px minmax(0, 1fr) !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview {
+  width: 72px !important;
+  height: 72px !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+  margin: 0 !important;
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview .product-image {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview .product-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+
+#root .editor-overlay .editor-compact-main {
+  min-width: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  display: grid !important;
+  gap: 6px !important;
+}
+
+#root .editor-overlay .editor-compact-name {
+  display: grid !important;
+  gap: 4px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: #86868b !important;
+  margin: 0 !important;
+}
+
+#root .editor-overlay .editor-compact-name textarea {
+  width: 100% !important;
+  min-height: 44px !important;
+  max-height: 112px !important;
+  resize: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 10px !important;
+  background: #f7f7f9 !important;
+  color: #1d1d1f !important;
+  padding: 9px 12px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.012em !important;
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+#root .editor-overlay .editor-compact-name textarea:hover {
+  background: #f2f2f7 !important;
+  border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+#root .editor-overlay .editor-compact-name textarea:focus {
+  background: #ffffff !important;
+  border-color: #f96302 !important;
+  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.14) !important;
+}
+
+#root .editor-overlay .config-editor-product-title strong {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .editor-compact-meta {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .editor-compact-meta i {
+  width: 3px !important;
+  height: 3px !important;
+  border-radius: 50% !important;
+  background: #c7c7cc !important;
+}
+
+#root .editor-overlay .editor-compact-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 1px;
+}
+
+#root .editor-overlay .editor-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 22px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  background: #f2f2f7 !important;
+  color: #525257 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  border: 0 !important;
+}
+
+#root .editor-overlay .editor-chip.edited {
+  background: #fff5e6 !important;
+  color: #b54708 !important;
+}
+
+#root .editor-overlay .editor-chip.warning {
+  background: #fff2f2 !important;
+  color: #c92a2a !important;
+}
+
+#root .editor-overlay .editor-compact-controls {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  align-self: center !important;
+  padding-top: 0 !important;
+}
+
+#root .editor-overlay .editor-compact-toggles.editor-top-toggles {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+#root .editor-overlay .editor-compact-toggles .editor-reference-toggle {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#root .editor-overlay .editor-compact-toggles .editor-reference-toggle span {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #525257 !important;
+}
+
+#root .editor-overlay .editor-more-toggle {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  border-radius: 999px !important;
+  background: #f2f2f7 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  color: #3a3a3c !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+#root .editor-overlay .editor-more-toggle:hover {
+  background: #e5e5ea !important;
+  color: #1d1d1f !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .editor-more-toggle[aria-expanded="true"] {
+  background: #1d1d1f !important;
+  border-color: #1d1d1f !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .editor-more-toggle[aria-expanded="true"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  transform: rotate(180deg) !important;
+}
+
+/* Expanded inner tray + crisp hairline accordions */
+#root .editor-overlay .editor-more-panel {
+  background: #f7f7fa !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+  padding: 16px 18px 18px !important;
+  border-radius: 0 0 18px 18px !important;
+}
+
+#root .editor-overlay .editor-more-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 0 0 12px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+#root .editor-overlay .editor-more-heading strong {
+  display: block;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #1d1d1f !important;
+  letter-spacing: -0.01em;
+}
+
+#root .editor-overlay .editor-more-heading span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .editor-more-heading-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#root .editor-overlay .editor-duplicate-button,
+#root .editor-overlay .editor-more-remove.remove-button {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#root .editor-overlay .editor-duplicate-button {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+}
+
+#root .editor-overlay .editor-duplicate-button:hover {
+  background: #f0f0f5 !important;
+}
+
+#root .editor-overlay .editor-more-remove.remove-button {
+  background: #fff5f5 !important;
+  color: #c92a2a !important;
+  border: 1px solid rgba(201, 42, 42, 0.22) !important;
+}
+
+#root .editor-overlay .editor-more-remove.remove-button:hover {
+  background: #ffe3e3 !important;
+}
+
+#root .editor-overlay .editor-section-stack {
+  display: grid !important;
+  gap: 10px !important;
+  padding-top: 0 !important;
+}
+
+#root .editor-overlay .editor-accordion-section {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025) !important;
+}
+
+#root .editor-overlay .editor-accordion-section .editor-accordion-heading {
+  min-height: 54px !important;
+  padding: 12px 16px !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  transition: background 0.14s ease;
+}
+
+#root .editor-overlay .editor-accordion-section .editor-accordion-heading:hover {
+  background: #fafafc !important;
+}
+
+#root .editor-overlay .editor-accordion-section.is-open .editor-accordion-heading {
+  border-radius: 14px 14px 0 0 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+#root .editor-overlay .editor-accordion-body {
+  padding: 14px 16px 16px !important;
+}
+
+#root .editor-overlay .editor-accordion-title-block {
+  gap: 2px !important;
+}
+
+#root .editor-overlay .editor-accordion-title-block strong {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .editor-accordion-title-block span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .editor-accordion-actions > i {
+  font-style: normal !important;
+  height: 22px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  background: #f2f2f7 !important;
+  color: #525257 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+#root .editor-overlay .editor-accordion-chevron {
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .editor-accordion-chevron:hover {
+  background: #f0f0f5 !important;
+  color: #1d1d1f !important;
+}
+
+/* Crisp Apple form inputs across Product Details, Pricing, Stock, Configurator */
+#root .editor-overlay .editor-section-grid {
+  gap: 12px 14px !important;
+  align-items: start !important;
+}
+
+#root .editor-overlay .editor-fields label:not(.editor-image-upload-button):not(.editor-gallery-replace-button):not(.editor-upload-pill-button):not(.apple-switch) {
+  color: #525257 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+}
+
+#root .editor-overlay .editor-fields input:not([type="checkbox"]):not([type="file"]):not([type="color"]):not([type="range"]),
+#root .editor-overlay .editor-fields select {
+  height: 38px !important;
+  margin-top: 5px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  background: #f7f7f9 !important;
+  color: #1d1d1f !important;
+  padding: 0 11px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+#root .editor-overlay .editor-fields input:not([type="checkbox"]):not([type="file"]):not([type="color"]):not([type="range"]):hover,
+#root .editor-overlay .editor-fields select:hover {
+  background: #f2f2f7 !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+#root .editor-overlay .editor-fields input:not([type="checkbox"]):not([type="file"]):not([type="color"]):not([type="range"]):focus,
+#root .editor-overlay .editor-fields select:focus {
+  background: #ffffff !important;
+  border-color: #f96302 !important;
+  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.14) !important;
+}
+
+/* Clean Apple image asset cards */
+#root .editor-overlay .editor-image-asset-card {
+  grid-template-columns: 76px minmax(0, 1fr) !important;
+  gap: 12px !important;
+  padding: 12px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  background: #fbfbfd !important;
+  box-shadow: none !important;
+  align-items: start !important;
+}
+
+#root .editor-overlay .editor-image-asset-preview {
+  width: 76px !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  border-radius: 10px !important;
+  background: #f2f2f7 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  color: #8e8e93 !important;
+}
+
+#root .editor-overlay .editor-image-asset-main {
+  gap: 4px !important;
+}
+
+#root .editor-overlay .editor-image-asset-label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1d1d1f !important;
+  letter-spacing: -0.01em !important;
+}
+
+#root .editor-overlay .editor-image-asset-status {
+  padding: 2px 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+}
+
+#root .editor-overlay .editor-image-asset-status.ready {
+  color: #137333 !important;
+  background: #e8f8ee !important;
+}
+
+#root .editor-overlay .editor-image-asset-status.empty {
+  color: #6e6e73 !important;
+  background: #ececf1 !important;
+}
+
+#root .editor-overlay .editor-image-asset-name {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #525257 !important;
+}
+
+#root .editor-overlay .editor-image-asset-help {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  color: #86868b !important;
+  line-height: 1.35 !important;
+}
+
+#root .editor-overlay .editor-image-asset-actions {
+  gap: 6px !important;
+  margin-top: 6px !important;
+}
+
+#root .editor-overlay .editor-image-upload-button,
+#root .editor-overlay .editor-image-link-button,
+#root .editor-overlay .editor-gallery-replace-button,
+#root .editor-overlay .editor-gallery-link-toggle {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+
+#root .editor-overlay .editor-image-upload-button,
+#root .editor-overlay .editor-image-upload-button.is-replace,
+#root .editor-overlay .editor-gallery-replace-button {
+  background: #1d1d1f !important;
+  border-color: #1d1d1f !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+#root .editor-overlay .editor-image-upload-button:hover,
+#root .editor-overlay .editor-gallery-replace-button:hover {
+  background: #333336 !important;
+  border-color: #333336 !important;
+}
+
+#root .editor-overlay .editor-image-link-button,
+#root .editor-overlay .editor-gallery-link-toggle {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.11) !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .editor-image-link-button:hover,
+#root .editor-overlay .editor-gallery-link-toggle:hover {
+  background: #f0f0f5 !important;
+}
+
+#root .editor-overlay .editor-image-clear-button {
+  width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: #fff5f5 !important;
+  border: 1px solid rgba(201, 42, 42, 0.2) !important;
+  color: #c92a2a !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .editor-image-clear-button:hover {
+  background: #ffe3e3 !important;
+}
+
+#root .editor-overlay .editor-image-url-input {
+  height: 34px !important;
+  margin-top: 4px !important;
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .editor-image-url-input:focus {
+  outline: none;
+  border-color: #f96302 !important;
+  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.14) !important;
+}
+
+/* PDP Carousel manager: remove redundant inner box border */
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-manager {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .editor-gallery-hover-row {
+  padding: 11px 14px !important;
+  margin-bottom: 12px !important;
+  border-radius: 12px !important;
+  background: #f7f7fa !important;
+  border: 1px solid rgba(0, 0, 0, 0.065) !important;
+}
+
+#root .editor-overlay .editor-gallery-hover-row strong {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .editor-gallery-hover-row span {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .editor-gallery-title-row {
+  align-items: center !important;
+  margin-bottom: 10px !important;
+}
+
+#root .editor-overlay .editor-gallery-title-row span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+  min-height: 0 !important;
+}
+
+#root .editor-overlay .editor-add-link-button {
+  height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.11) !important;
+  color: #1d1d1f !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+#root .editor-overlay .editor-add-link-button:hover {
+  background: #1d1d1f !important;
+  border-color: #1d1d1f !important;
+  color: #ffffff !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-url-row {
+  grid-template-columns: 26px 52px minmax(0, 1fr) 30px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 0, 0, 0.075) !important;
+  background: #fbfbfd !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-url-row:hover {
+  border-color: rgba(0, 0, 0, 0.13) !important;
+  background: #ffffff !important;
+}
+
+#root .editor-overlay .editor-gallery-drag-handle {
+  border: 0 !important;
+  background: transparent !important;
+  color: #a1a1a6 !important;
+  cursor: grab;
+}
+
+#root .editor-overlay .editor-gallery-drag-handle:hover {
+  color: #3a3a3c !important;
+}
+
+#root .editor-overlay .editor-gallery-row-preview {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main input.editor-gallery-name-input {
+  height: 30px !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+  padding: 0 6px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1d1d1f !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main input.editor-gallery-name-input:hover {
+  background: #f2f2f7 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main input.editor-gallery-name-input:focus {
+  background: #ffffff !important;
+  border-color: #f96302 !important;
+  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.14) !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main .editor-gallery-row-name {
+  padding-left: 6px;
+}
+
+/* Color-code empty vs ready carousel rows automatically */
+#root .editor-overlay .editor-gallery-url-row:not(:has(.editor-gallery-row-preview img)) .editor-gallery-row-title span {
+  color: #6e6e73 !important;
+  background: #ececf1 !important;
+}
+
+#root .editor-overlay .editor-gallery-url-row:has(.editor-gallery-row-preview img) .editor-gallery-row-title span {
+  color: #137333 !important;
+  background: #e8f8ee !important;
+}
+
+#root .editor-overlay .editor-gallery-row-actions .editor-gallery-remove {
+  width: 28px !important;
+  height: 28px !important;
+  background: #fff5f5 !important;
+  color: #c92a2a !important;
+  border: 1px solid rgba(201, 42, 42, 0.18) !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .editor-gallery-empty {
+  min-height: 56px !important;
+  border-radius: 12px !important;
+  border: 1.5px dashed rgba(0, 0, 0, 0.14) !important;
+  background: #fbfbfd !important;
+  color: #525257 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+#root .editor-overlay .editor-gallery-empty:hover {
+  background: #f2f2f7 !important;
+  border-color: rgba(0, 0, 0, 0.24) !important;
+}
+
+#root .editor-overlay .editor-upload-pill-button {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: #f96302 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(249, 99, 2, 0.24) !important;
+}
+
+#root .editor-overlay .editor-upload-pill-button:hover {
+  background: #e25800 !important;
+}
+
+/* Home, Paint & Category Page Editors */
+#root .editor-overlay .category-editor-workspace {
+  padding: 18px 26px 40px !important;
+}
+
+#root .editor-overlay .category-editor-controls {
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: 848px !important;
+  margin: 0 auto !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card.category-editor-card {
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(0, 0, 0, 0.065) !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 14px rgba(0, 0, 0, 0.025) !important;
+}
+
+#root .editor-overlay .category-editor-section-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  padding: 16px 20px 14px !important;
+  background: #fbfbfd !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+#root .editor-overlay .category-editor-section-head span {
+  color: #f96302 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.075em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+}
+
+#root .editor-overlay .category-editor-section-head strong {
+  color: #1d1d1f !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.22 !important;
+}
+
+/* True Apple Segmented Control */
+#root .editor-overlay .category-editor-mode-toggle {
+  display: flex !important;
+  gap: 3px !important;
+  margin: 16px 20px 0 !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+  background: #e9e9ee !important;
+}
+
+#root .editor-overlay .category-editor-mode-toggle button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  border-radius: 7.5px !important;
+  background: transparent !important;
+  color: #525257 !important;
+  padding: 7px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+#root .editor-overlay .category-editor-mode-toggle button:hover:not(.active) {
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .category-editor-mode-toggle button.active {
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  border: 0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Fix stretched inputs next to textareas & give full-image URL fields full width */
+#root .editor-overlay .category-editor-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 14px 16px !important;
+  padding: 18px 20px 20px !important;
+}
+
+#root .editor-overlay .category-editor-grid:has(> .category-editor-image-field:first-child) > .category-editor-field {
+  grid-column: 1 / -1 !important;
+}
+
+#root .editor-overlay .category-editor-field {
+  display: grid !important;
+  gap: 6px !important;
+  align-content: start !important;
+}
+
+#root .editor-overlay .category-editor-field span,
+#root .editor-overlay .category-editor-image-field label span {
+  color: #525257 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+}
+
+#root .editor-overlay .category-editor-field input {
+  height: 38px !important;
+  padding: 0 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  background: #f7f7f9 !important;
+  color: #1d1d1f !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+#root .editor-overlay .category-editor-field textarea {
+  min-height: 76px !important;
+  padding: 9px 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  background: #f7f7f9 !important;
+  color: #1d1d1f !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  resize: vertical !important;
+}
+
+#root .editor-overlay .category-editor-field input:hover:not([readonly]),
+#root .editor-overlay .category-editor-field textarea:hover {
+  background: #f2f2f7 !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+#root .editor-overlay .category-editor-field input:focus,
+#root .editor-overlay .category-editor-field textarea:focus,
+#root .editor-overlay .category-editor-image-field input:focus {
+  background: #ffffff !important;
+  border-color: #f96302 !important;
+  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.14) !important;
+}
+
+#root .editor-overlay .category-editor-field input[readonly] {
+  background: #f2f2f7 !important;
+  color: #6e6e73 !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Sleek Apple media upload cards for Home, Paint & Category */
+#root .editor-overlay .category-editor-image-field {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  gap: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  border-radius: 14px !important;
+  background: #f7f7fa !important;
+  padding: 14px !important;
+}
+
+#root .editor-overlay .category-editor-image-field label {
+  gap: 6px !important;
+}
+
+#root .editor-overlay .category-editor-image-field input {
+  height: 36px !important;
+  padding: 0 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  background: #ffffff !important;
+  color: #3a3a3c !important;
+  font-size: 12.5px !important;
+}
+
+#root .editor-overlay .category-editor-image-row {
+  display: grid !important;
+  grid-template-columns: 132px minmax(0, 1fr) !important;
+  gap: 14px !important;
+  align-items: center !important;
+}
+
+#root .editor-overlay .category-editor-image-preview {
+  height: 76px !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  padding: 4px !important;
+  color: #86868b !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+#root .editor-overlay .category-editor-image-field .editor-upload-pill-button {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 14px !important;
+  background: #1d1d1f !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .category-editor-image-field .editor-upload-pill-button:hover {
+  background: #333336 !important;
+}
+
+#root .editor-overlay .category-editor-image-field small {
+  color: #6e6e73 !important;
+  font-size: 11.5px !important;
+  line-height: 1.38 !important;
+}
+
+/* Apple-clean Position & Zoom framing card (3-column horizontal sliders) */
+#root .editor-overlay .image-framing {
+  grid-column: 1 / -1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px 14px !important;
+  background: #f7f7fa !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+}
+
+#root .editor-overlay .image-framing-head,
+#root .editor-overlay .image-framing-preview,
+#root .editor-overlay .image-framing-hint {
+  grid-column: 1 / -1 !important;
+}
+
+#root .editor-overlay .image-framing-head {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1d1d1f !important;
+}
+
+#root .editor-overlay .image-framing-head button {
+  height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(0, 0, 0, 0.11) !important;
+  background: #ffffff !important;
+  color: #1d1d1f !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  transition: background 0.14s ease;
+}
+
+#root .editor-overlay .image-framing-head button:hover {
+  background: #f0f0f5 !important;
+}
+
+#root .editor-overlay .image-framing-preview {
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  border-radius: 10px !important;
+  background: #ececf1 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+#root .editor-overlay .image-framing-hint {
+  font-size: 11.5px !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .image-framing-slider {
+  display: grid !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #3a3a3c !important;
+}
+
+#root .editor-overlay .image-framing-slider em {
+  font-style: normal !important;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .image-framing-slider input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #d2d2d7;
+  outline: none;
+  cursor: pointer;
+}
+
+#root .editor-overlay .image-framing-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.20);
+  transition: transform 0.12s ease;
+}
+
+#root .editor-overlay .image-framing-slider input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+#root .editor-overlay .image-framing-slider input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.20);
+}
+
+/* Banner Presets: clean alignment & consistent pill buttons */
+#root .editor-overlay .banner-preset-grid {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: start !important;
+  gap: 10px 12px !important;
+}
+
+#root .editor-overlay .banner-preset-toolbar-actions {
+  grid-column: 2 / 3 !important;
+  align-self: start !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 20px !important;
+  padding-bottom: 0 !important;
+  height: 38px !important;
+}
+
+#root .editor-overlay .banner-preset-toolbar-actions .save-action,
+#root .editor-overlay .banner-preset-toolbar-actions .secondary-action {
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer;
+}
+
+#root .editor-overlay .banner-preset-actions .save-action,
+#root .editor-overlay .banner-preset-actions .secondary-action {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  cursor: pointer;
+}
+
+#root .editor-overlay .banner-preset-helper {
+  margin-top: 4px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .banner-preset-empty {
+  padding: 20px !important;
+  background: #f7f7fa !important;
+  border: 1px dashed rgba(0, 0, 0, 0.12) !important;
+  border-radius: 12px !important;
+  font-size: 12.5px !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .banner-preset-row {
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  background: #fbfbfd !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .banner-preset-row:hover {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+#root .editor-overlay .banner-preset-name {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+}
+
+/* Configurator Editor polish */
+#root .editor-overlay .config-editor-more-panel {
+  background: #f7f7fa !important;
+}
+
+#root .editor-overlay .config-section-visibility-row {
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  min-height: 52px !important;
+}
+
+#root .editor-overlay .config-section-visibility-row strong {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+#root .editor-overlay .config-section-visibility-row span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .config-option-editor-row.config-option-accordion-row {
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 0, 0, 0.075) !important;
+  background: #fbfbfd !important;
+  box-shadow: none !important;
+}
+
+#root .editor-overlay .config-option-editor-row.config-option-accordion-row.is-open {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+#root .editor-overlay .config-option-drag-handle {
+  border: 0 !important;
+  background: transparent !important;
+  color: #a1a1a6 !important;
+}
+
+#root .editor-overlay .config-option-summary-button strong {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+#root .editor-overlay .config-option-summary-button small {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  color: #6e6e73 !important;
+}
+
+#root .editor-overlay .config-option-fields label,
+#root .editor-overlay .config-size-grid label,
+#root .editor-overlay .config-custom-section-fields label {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: -0.005em !important;
+  color: #525257 !important;
+}
+
+#root .editor-overlay .config-option-fields input:not([type="color"]),
+#root .editor-overlay .config-size-grid input,
+#root .editor-overlay .config-custom-section-fields input {
+  height: 38px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  background: #f7f7f9 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+#root .editor-overlay .config-option-fields textarea,
+#root .editor-overlay .config-size-grid textarea {
+  border-radius: 10px !important;
+  border: 1px solid rgba(0, 0, 0, 0.10) !important;
+  background: #f7f7f9 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+#root .editor-overlay .config-option-fields input:focus,
+#root .editor-overlay .config-option-fields textarea:focus,
+#root .editor-overlay .config-size-grid input:focus,
+#root .editor-overlay .config-size-grid textarea:focus,
+#root .editor-overlay .config-custom-section-fields input:focus {
+  background: #ffffff !important;
+  border-color: #f96302 !important;
+  box-shadow: 0 0 0 3px rgba(249, 99, 2, 0.14) !important;
+}
+
+/* Mobile & narrow viewport refinements */
+@media (max-width: 760px) {
+  #root .editor-overlay .editor-header {
+    padding: 14px 16px 8px !important;
+  }
+
+  #root .editor-overlay .editor-header h2 {
+    font-size: 20px !important;
+  }
+
+  #root .editor-overlay .editor-header p {
+    font-size: 12.5px !important;
+  }
+
+  #root .editor-overlay .editor-actions,
+  #root .editor-overlay .editor-actions.editor-actions-enhanced {
+    padding: 4px 16px 10px !important;
+    gap: 6px !important;
+  }
+
+  #root .editor-overlay .editor-search-shell {
+    max-width: none !important;
+    flex: 1 1 100% !important;
+  }
+
+  #root .editor-overlay .editor-actions.editor-actions-enhanced > button {
+    flex: 1 1 auto !important;
+    padding: 0 11px !important;
+    font-size: 12px !important;
+  }
+
+  #root .editor-overlay .editor-reference-mode-wrap {
+    padding: 0 16px 10px !important;
+  }
+
+  #root .editor-overlay .editor-reference-mode-card {
+    grid-template-columns: 30px minmax(0, 1fr) auto !important;
+    padding: 8px 12px !important;
+    gap: 10px !important;
+  }
+
+  #root .editor-overlay .editor-reference-mode-copy {
+    display: grid !important;
+    gap: 1px !important;
+  }
+
+  #root .editor-overlay .editor-reference-mode-switch {
+    grid-column: auto !important;
+    justify-self: end !important;
+    margin-top: 0 !important;
+  }
+
+  #root .editor-overlay .editor-list,
+  #root .editor-overlay .editor-list.editor-list-product,
+  #root .editor-overlay .category-editor-workspace {
+    padding: 14px 16px 28px !important;
+  }
+
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-compact .editor-compact-summary,
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary,
+  #root .editor-overlay.editor-overlay-product .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary {
+    grid-template-columns: 64px minmax(0, 1fr) !important;
+    padding: 14px !important;
+    gap: 12px !important;
+  }
+
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-compact .editor-compact-preview,
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded .editor-compact-preview,
+  #root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  #root .editor-overlay .editor-compact-controls {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.055);
+  }
+
+  #root .editor-overlay .category-editor-section-head {
+    padding: 14px 16px 12px !important;
+  }
+
+  #root .editor-overlay .category-editor-mode-toggle {
+    margin: 12px 16px 0 !important;
+  }
+
+  #root .editor-overlay .category-editor-grid {
+    grid-template-columns: 1fr !important;
+    padding: 14px 16px 16px !important;
+  }
+
+  #root .editor-overlay .category-editor-image-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  #root .editor-overlay .category-editor-image-preview {
+    width: 100% !important;
+    height: 100px !important;
+  }
+
+  #root .editor-overlay .image-framing {
+    grid-template-columns: 1fr !important;
+  }
+
+  #root .editor-overlay .banner-preset-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #root .editor-overlay .banner-preset-toolbar-actions {
+    grid-column: 1 / -1 !important;
+    margin-top: 0 !important;
+    height: auto !important;
+    flex-wrap: wrap !important;
+  }
+}
