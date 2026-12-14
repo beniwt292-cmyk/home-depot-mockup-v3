@@ -406,12 +406,12 @@ export default function HomePage({
   const shelfProducts = (shelfPool.length >= 4 ? shelfPool : pickProducts(products, FEATURED_SHELF_MODELS, 6)).slice(0, 6);
 
   const imgRoller = findByModel(products, "535415")?.imageUrl || findByModel(products, "535414")?.imageUrl || "";
+  const imgRollerLight = findByModel(products, "535414")?.imageUrl || imgRoller;
   const imgCellular = findByModel(products, "535406")?.imageUrl || findByModel(products, "706321")?.imageUrl || "";
   const imgFauxWood = findByModel(products, "534305")?.imageUrl || "";
-  const imgShutter = findByModel(products, "524531")?.imageUrl || findByModel(products, "542120")?.imageUrl || "";
+  const imgBanded = findByModel(products, "534896")?.imageUrl || imgCellular;
   const imgVertical = findByModel(products, "10793478808588")?.imageUrl || findByModel(products, "505214")?.imageUrl || "";
   const imgWoven = findByModel(products, "501914")?.imageUrl || imgFauxWood;
-  const imgBehr = findByModel(products, "535414-BEHR")?.imageUrl || imgRoller;
 
   const go = (path) => () => onNavigate?.(path);
 
@@ -448,7 +448,7 @@ export default function HomePage({
               <button type="button" className="hd-home-orange-btn">Shop Now</button>
             </div>
             <div className="hd-home-hero-side-media">
-              {imgShutter ? <img src={imgSrc(imgShutter)} alt="" /> : <Blinds size={64} strokeWidth={1.1} />}
+              {imgCellular ? <img src={imgSrc(imgCellular)} alt="" /> : <Blinds size={64} strokeWidth={1.1} />}
             </div>
           </section>
         </div>
@@ -457,7 +457,7 @@ export default function HomePage({
 
         <div className="hd-home-hero-row-3">
           <section className="hd-home-promo-left is-link" onClick={go("/paint")} role="link">
-            {imgBehr ? <img className="hd-home-promo-bg" src={imgSrc(imgBehr)} alt="" /> : null}
+            {imgFauxWood ? <img className="hd-home-promo-bg" src={imgSrc(imgFauxWood)} alt="" /> : null}
             <div className="hd-home-promo-scrim" />
             <div className="hd-home-promo-overlay">
               <h2>REFRESH EVERY ROOM</h2>
@@ -649,7 +649,7 @@ export default function HomePage({
           </article>
           <article className="is-link" onClick={go("/paint")} role="link">
             <div className="hd-home-essential-photo">
-              {imgBehr ? <img src={imgSrc(imgBehr)} alt="Paint & Color Match" /> : <PaintBucket size={56} />}
+              {imgRollerLight ? <img src={imgSrc(imgRollerLight)} alt="Paint & Color Match" /> : <PaintBucket size={56} />}
             </div>
             <h3>Paint &amp; Color Match</h3>
           </article>
