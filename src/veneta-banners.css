@@ -52,7 +52,6 @@
   background: #000;
   border-color: #1f1f1f;
   color: #fff;
-  height: auto;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-strip {
@@ -74,13 +73,13 @@
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) > span {
-  margin-top: 22px;
+  margin-top: 32px;
   color: rgba(255, 255, 255, 0.78);
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-side-logo-frame {
-  height: 44px;
-  margin: 14px auto 0;
+  height: 52px;
+  margin: 16px auto 0;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) strong {
@@ -89,11 +88,11 @@
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) h2 {
   color: #fff;
-  font-size: 17px;
-  line-height: 1.42;
+  font-size: 19px;
+  line-height: 1.45;
   letter-spacing: 0.03em;
   max-width: 158px;
-  margin: 24px auto 30px;
+  margin: auto auto;
   padding: 0;
   text-wrap: balance;
 }
@@ -102,7 +101,7 @@
   align-self: center;
   width: fit-content;
   min-height: 0;
-  margin: 0 auto 28px;
+  margin: 0 auto 36px;
   padding: 0 0 6px;
   border-bottom: 1px solid currentColor;
 }
