@@ -10,12 +10,12 @@ const SERVER_INFO = {
   version: "1.0.0"
 };
 
-const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2025-06-18", "2025-03-26", "2024-11-05"]);
+const SUPPORTED_PROTOCOL_VERSIONS = new Set(["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]);
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-API-Key, Mcp-Session-Id, MCP-Protocol-Version"
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-API-Key, Api-Key, X-Auth-Token, Mcp-Session-Id, MCP-Protocol-Version"
 };
 
 const TOOLS = [
@@ -362,12 +362,22 @@ function isAuthorized(req) {
   const requiredKey = String(process.env.MCP_API_KEY || "").trim();
   if (!requiredKey) return true;
 
+  const candidates = [];
   const authHeader = String(req.headers["authorization"] || "").trim();
-  const bearerMatch = authHeader.match(/^Bearer\s+(.+)$/i);
-  const token = bearerMatch ? bearerMatch[1].trim() : String(req.headers["x-api-key"] || "").trim();
+  if (authHeader) {
+    const schemeMatch = authHeader.match(/^(?:Bearer|ApiKey|Token)\s+(.+)$/i);
+    if (schemeMatch) {
+      candidates.push(schemeMatch[1].trim());
+    }
+    candidates.push(authHeader);
+  }
 
-  if (!token) return false;
-  return safeEqual(token, requiredKey);
+  for (const headerName of ["x-api-key", "api-key", "x-auth-token"]) {
+    const value = String(req.headers[headerName] || "").trim();
+    if (value) candidates.push(value);
+  }
+
+  return candidates.some((token) => safeEqual(token, requiredKey));
 }
 
 async function readJsonBody(req) {
