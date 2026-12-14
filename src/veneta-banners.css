@@ -48,8 +48,22 @@
   color: #fff;
 }
 
+#root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-strip {
+  background: #000;
+}
+
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-image {
-  background: #141414;
+  background: #000;
+  height: auto;
+  max-height: 280px;
+  flex: 0 0 auto;
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-image img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) > span {
