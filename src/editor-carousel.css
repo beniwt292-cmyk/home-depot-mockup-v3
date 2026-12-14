@@ -1,0 +1,88 @@
+/* Carousel row polish: larger readable image previews + inline status pill */
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-url-row {
+  grid-template-columns: 24px 112px minmax(0, 1fr) 32px !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  border-radius: 14px !important;
+}
+
+#root .editor-overlay .editor-gallery-row-preview {
+  width: 112px !important;
+  height: 112px !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  overflow: hidden !important;
+}
+
+#root .editor-overlay .editor-gallery-row-preview img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: #ffffff !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main {
+  gap: 8px !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-title {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main:not(:has(.editor-gallery-row-name)) .editor-gallery-row-title::before {
+  font-size: 13.5px !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) {
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) .editor-gallery-row-name {
+  font-size: 13.5px !important;
+}
+
+#root .editor-overlay .editor-fields .editor-gallery-row-main:has(.editor-gallery-row-name) .editor-gallery-row-title {
+  justify-content: flex-start !important;
+}
+
+#root .editor-overlay .editor-gallery-url-row .editor-gallery-row-title span {
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  border-radius: 999px !important;
+  flex-shrink: 0 !important;
+}
+
+#root .editor-overlay .editor-gallery-url-row:not(:has(.editor-gallery-row-preview img)) .editor-gallery-row-title span {
+  color: #6e6e73 !important;
+  background: #ececf1 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+#root .editor-overlay .editor-gallery-url-row:has(.editor-gallery-row-preview img) .editor-gallery-row-title span {
+  color: #166534 !important;
+  background: #ecfdf3 !important;
+  border: 1px solid rgba(22, 101, 52, 0.14) !important;
+}
+
+@media (max-width: 760px) {
+  #root .editor-overlay .editor-section-card-gallery .editor-gallery-url-row {
+    grid-template-columns: 22px 76px minmax(0, 1fr) 30px !important;
+    gap: 10px !important;
+    padding: 10px !important;
+  }
+
+  #root .editor-overlay .editor-gallery-row-preview {
+    display: grid !important;
+    width: 76px !important;
+    height: 76px !important;
+  }
+}
