@@ -1060,33 +1060,74 @@ function getImageAssetName(value, fallback = "Image ready") {
   if (clean.startsWith("data:image/")) return fallback;
   if (clean.startsWith("blob:")) return fallback;
 
+  const extractCleanFilename = (rawSegment) => {
+    const decoded = decodeURIComponent(String(rawSegment || "")).trim();
+    const lastPart = decoded.split("/").filter(Boolean).pop() || "";
+    const stripped = lastPart.replace(/^\d{10,}-(?:(?:imageUrl|hoverImageUrl|galleryImage|banner|image)-)?/i, "");
+    const candidate = stripped || lastPart;
+    if (!candidate || candidate.length > 48) return "";
+    if (/^[A-Za-z0-9+/=]{12,}$/.test(candidate)) return "";
+    if (/^(image|img|blob|file|upload)$/i.test(candidate)) return "";
+    return candidate;
+  };
+
   try {
     const url = new URL(clean, typeof window !== "undefined" ? window.location.origin : "https://example.com");
-    const file = decodeURIComponent(url.pathname.split("/").filter(Boolean).pop() || "");
-    if (!file || file.length > 48 || /^[A-Za-z0-9+/=]{12,}$/.test(file)) return fallback;
-    return file;
+    const keyParam = url.searchParams.get("key");
+    if (keyParam) {
+      const fromKey = extractCleanFilename(keyParam);
+      if (fromKey) return fromKey;
+    }
+    const fromPath = extractCleanFilename(url.pathname);
+    return fromPath || fallback;
   } catch {
-    const file = clean.split(/[?#]/)[0].split("/").filter(Boolean).pop();
-    if (!file || file.length > 48 || /^[A-Za-z0-9+/=]{12,}$/.test(file)) return fallback;
-    return file;
+    const fromPath = extractCleanFilename(clean.split(/[?#]/)[0]);
+    return fromPath || fallback;
   }
 }
 
 
 function getDefaultGalleryImageTitle(index) {
-  return DEFAULT_GALLERY_IMAGE_NAMES[index] || `Carousel Image ${index + 1}`;
+  return `Carousel Image ${index + 1}`;
+}
+
+function isLegacyDefaultGalleryImageTitle(title) {
+  return LEGACY_DEFAULT_GALLERY_IMAGE_NAMES.has(String(title || "").trim().toLowerCase());
+}
+
+function isAutoGalleryImageTitle(title) {
+  const clean = String(title || "").trim();
+  if (!clean) return true;
+  if (isLegacyDefaultGalleryImageTitle(clean)) return true;
+  return /^carousel image \d+$/i.test(clean);
+}
+
+function renumberDefaultGalleryTitles(items) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item, index) => {
+    const normalized = createGalleryImageItem(item, index);
+    if (isAutoGalleryImageTitle(normalized.title)) {
+      return { ...normalized, title: getDefaultGalleryImageTitle(index) };
+    }
+    return normalized;
+  });
 }
 
 function createGalleryImageItem(value = "", index = 0) {
   if (value && typeof value === "object" && !Array.isArray(value)) {
     const url = String(value.url || value.src || value.imageUrl || value.image || "");
-    const title = typeof value.title === "string"
+    const rawTitle = typeof value.title === "string"
       ? value.title
       : typeof value.name === "string"
         ? value.name
         : typeof value.label === "string"
           ? value.label
-          : getDefaultGalleryImageTitle(index);
+          : null;
+    const title = rawTitle === null
+      ? getDefaultGalleryImageTitle(index)
+      : isLegacyDefaultGalleryImageTitle(rawTitle)
+        ? getDefaultGalleryImageTitle(index)
+        : rawTitle;
     return { ...value, title, url };
   }
   return { title: getDefaultGalleryImageTitle(index), url: String(value || "") };
@@ -3184,7 +3225,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
     markProductEdited(id);
     setProducts((prev) => prev.map((p) => {
       if (p.id !== id) return p;
-      const galleryImages = normalizeGallery(p.galleryImages).filter((_, i) => i !== index);
+      const galleryImages = renumberDefaultGalleryTitles(normalizeGallery(p.galleryImages).filter((_, i) => i !== index));
       return { ...p, galleryImages };
     }));
   };
@@ -3198,7 +3239,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
       if (targetIndex < 0 || targetIndex >= galleryImages.length) return p;
       const [moved] = galleryImages.splice(index, 1);
       galleryImages.splice(targetIndex, 0, moved);
-      return { ...p, galleryImages };
+      return { ...p, galleryImages: renumberDefaultGalleryTitles(galleryImages) };
     }));
   };
 
@@ -3215,7 +3256,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
       if (fromIndex < insertIndex) insertIndex -= 1;
       insertIndex = Math.max(0, Math.min(insertIndex, galleryImages.length));
       galleryImages.splice(insertIndex, 0, moved);
-      return { ...p, galleryImages };
+      return { ...p, galleryImages: renumberDefaultGalleryTitles(galleryImages) };
     }));
   };
 
@@ -4051,13 +4092,6 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
                               <span title="Reference Border">Border</span>
                               <label className="apple-switch" aria-label="Toggle reference border">
                                 <input type="checkbox" checked={Boolean(p.referenceBorder)} onChange={(e) => updateProduct(p.id, "referenceBorder", e.target.checked)} />
-                                <i />
-                              </label>
-                            </div>
-                            <div className="editor-reference-toggle editor-hover-carousel-toggle">
-                              <span title="Hover in Carousel">Hover in Carousel</span>
-                              <label className="apple-switch" aria-label="Toggle hover image in carousel">
-                                <input type="checkbox" checked={p.includeHoverInCarousel !== false} onChange={(e) => updateProduct(p.id, "includeHoverInCarousel", e.target.checked)} />
                                 <i />
                               </label>
                             </div>
