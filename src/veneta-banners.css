@@ -1,0 +1,156 @@
+/* Black styling for all VENETA sponsored banners across Home and Window Treatments pages.
+   Uses #root specificity so these rules cleanly override inline component <style> blocks. */
+
+/* 1. Window Treatments Category Page — Top VENETA Sponsored Strip */
+#root .hd-category-sponsored-banner.hd-sponsored-veneta-banner {
+  background: #000;
+  border-color: #1f1f1f;
+  color: #fff;
+}
+
+#root .hd-sponsored-veneta-banner .hd-sponsored-veneta-brand-block span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+#root .hd-sponsored-veneta-banner .hd-sponsored-veneta-message {
+  color: #fff;
+}
+
+#root .hd-sponsored-veneta-banner .hd-sponsored-shop {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+#root .hd-sponsored-veneta-banner .hd-sponsored-shop:hover {
+  opacity: 0.85;
+}
+
+#root .hd-sponsored-veneta-banner .hd-sponsored-image {
+  background: #141414;
+}
+
+#root .hd-sponsored-veneta-banner .hd-veneta-logo-placeholder {
+  background: #161616;
+  border-color: #444;
+  color: #ccc;
+}
+
+/* 2. Window Treatments Category Page — Left Vertical VENETA Ad
+      (:not(.hd-paint-side-ad) keeps the Olympic Paint page side ad unchanged) */
+#root .hd-category-side-ad:not(.hd-paint-side-ad) {
+  background: #000;
+  border-color: #1f1f1f;
+  color: #fff;
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-image {
+  background: #141414;
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) > span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) strong {
+  color: #fff;
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) h2 {
+  color: #fff;
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) button {
+  color: #fff;
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) button::after {
+  background: #fff;
+}
+
+#root .hd-category-side-ad:not(.hd-paint-side-ad) button:hover {
+  opacity: 0.85;
+}
+
+/* 3. Home Page — Row 2 Full-Width VENETA Sponsored Strip */
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) {
+  background: #000;
+  border-color: #1f1f1f;
+  color: #fff;
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-photo {
+  background: #141414;
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-logo {
+  max-width: 132px;
+  max-height: 30px;
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-brand strong {
+  color: #fff;
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-copy h2 {
+  color: #fff;
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-cta {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-cta:hover {
+  opacity: 0.85;
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-dots span {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+#root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) .hd-home-strip-dots span.active {
+  background: #fff;
+}
+
+/* 4. Home Page — Row 1 Main Hero (BEHR x VENETA) */
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) {
+  background: #000;
+}
+
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) .hd-home-hero-main-media {
+  background: #000;
+}
+
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) .hd-home-hero-main-media::before {
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) .hd-home-cobrand {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) .hd-home-cobrand-behr {
+  filter: brightness(0) invert(1);
+}
+
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) .hd-home-cobrand-x {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) .hd-home-cobrand-veneta {
+  height: 15px;
+}
+
+#root .hd-home-hero-main:not(.hd-home-full-img-tile) .hd-home-hero-logo {
+  background: transparent;
+  padding: 0;
+}
