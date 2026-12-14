@@ -1095,18 +1095,18 @@ function isLegacyDefaultGalleryImageTitle(title) {
   return LEGACY_DEFAULT_GALLERY_IMAGE_NAMES.has(String(title || "").trim().toLowerCase());
 }
 
-function isAutoGalleryImageTitle(title) {
+function isAutoGalleryImageTitle(title, { includeEmpty = false } = {}) {
   const clean = String(title || "").trim();
-  if (!clean) return true;
+  if (!clean) return includeEmpty;
   if (isLegacyDefaultGalleryImageTitle(clean)) return true;
   return /^carousel image \d+$/i.test(clean);
 }
 
-function renumberDefaultGalleryTitles(items) {
+function renumberDefaultGalleryTitles(items, { includeEmpty = false } = {}) {
   if (!Array.isArray(items)) return [];
   return items.map((item, index) => {
     const normalized = createGalleryImageItem(item, index);
-    if (isAutoGalleryImageTitle(normalized.title)) {
+    if (isAutoGalleryImageTitle(normalized.title, { includeEmpty })) {
       return { ...normalized, title: getDefaultGalleryImageTitle(index) };
     }
     return normalized;
@@ -1243,6 +1243,7 @@ function GalleryImageRow({ productId, img, index, isDragging, dropClass, uploadi
   const [imageError, setImageError] = useState(false);
   const cleanValue = String(imageUrl || "").trim();
   const hasImage = Boolean(cleanValue);
+  const assetFilename = hasImage ? getImageAssetName(cleanValue, "") : "";
 
   useEffect(() => {
     setImageError(false);
@@ -1283,7 +1284,7 @@ function GalleryImageRow({ productId, img, index, isDragging, dropClass, uploadi
           />
           <span>{uploading ? "Uploading…" : hasImage ? "Ready" : "Add image"}</span>
         </div>
-        <div className="editor-gallery-row-name">{getImageAssetName(cleanValue, `Carousel image ${index + 1}`)}</div>
+        {assetFilename ? <div className="editor-gallery-row-name">{assetFilename}</div> : null}
         {isEditingUrl ? (
           <input value={imageUrl || ""} onChange={(e) => onChange(productId, index, e.target.value)} placeholder="Paste carousel image URL" />
         ) : null}
@@ -3115,7 +3116,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
       return !url && isLegacyDefaultGalleryImageTitle(rawTitle);
     });
     if (isAllEmptyLegacyPlaceholders) return [];
-    return value.map((item, index) => createGalleryImageItem(item, index));
+    return renumberDefaultGalleryTitles(value.map((item, index) => createGalleryImageItem(item, index)));
   };
   const isConfiguratorEditor = editorMode === "configurator";
   const isProductEditor = editorMode === "product";
@@ -15724,8 +15725,20 @@ button { cursor: pointer; }
 }
 
 /* Editor usability polish: consistent buttons, readable contrast, compact layout */
-.editor-fields label {
+.editor-fields label:not(.editor-image-upload-button):not(.editor-gallery-replace-button):not(.editor-upload-pill-button) {
   color: #3a3a3c !important;
+}
+.editor-fields label.editor-image-upload-button,
+.editor-fields label.editor-gallery-replace-button,
+.editor-fields label.editor-upload-pill-button {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.editor-fields label.editor-image-upload-button svg,
+.editor-fields label.editor-gallery-replace-button svg,
+.editor-fields label.editor-upload-pill-button svg {
+  color: #fff !important;
+  stroke: #fff !important;
 }
 .editor-fields input::placeholder,
 .editor-fields textarea::placeholder {

@@ -88,7 +88,7 @@ export function mergeHomePageSettings(value) {
   };
 }
 
-const RECENTLY_VIEWED_MODELS = ["10793478808588", "535414-BEHR", "535415", "534305", "535406"];
+const RECENTLY_VIEWED_MODELS = ["10793478808588", "535414-BEHR", "535415", "534305", "706321"];
 const FEATURED_SHELF_MODELS = ["535414-BEHR", "535415-BEHR", "535406", "534305", "534896", "501914"];
 const SHELF_TABS = [
   { label: "All", category: "" },
@@ -1421,18 +1421,24 @@ const HOME_CSS = `
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
+}
+.hd-home-rv-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 .hd-home-rv-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
+  flex: 1;
 }
 .hd-home-rv-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: #fff;
+  background: transparent;
 }
 .hd-home-rv-card:hover .hd-home-rv-title { text-decoration: underline; }
 .hd-home-rv-badge-row {
@@ -1605,6 +1611,7 @@ const HOME_CSS = `
   display: block;
 }
 .hd-home-daily-cta {
+  margin-top: auto;
   width: 100%;
   padding: 9px 14px;
   border: 0;
