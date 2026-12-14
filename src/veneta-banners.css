@@ -49,20 +49,20 @@
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-strip {
-  background: #000;
+  display: none;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-image {
   background: #000;
   height: auto;
-  max-height: 280px;
+  max-height: 320px;
   flex: 0 0 auto;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) .hd-category-side-ad-image img {
   width: 100%;
   height: auto;
-  max-height: 280px;
+  max-height: 320px;
   object-fit: contain;
 }
 
@@ -76,6 +76,8 @@
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) h2 {
   color: #fff;
+  font-size: 22px;
+  line-height: 1.04;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) button {
