@@ -1080,7 +1080,13 @@ function getDefaultGalleryImageTitle(index) {
 function createGalleryImageItem(value = "", index = 0) {
   if (value && typeof value === "object" && !Array.isArray(value)) {
     const url = String(value.url || value.src || value.imageUrl || value.image || "");
-    const title = String(value.title || value.name || value.label || getDefaultGalleryImageTitle(index));
+    const title = typeof value.title === "string"
+      ? value.title
+      : typeof value.name === "string"
+        ? value.name
+        : typeof value.label === "string"
+          ? value.label
+          : getDefaultGalleryImageTitle(index);
     return { ...value, title, url };
   }
   return { title: getDefaultGalleryImageTitle(index), url: String(value || "") };
@@ -1095,7 +1101,9 @@ function getGalleryImageUrl(item) {
 
 function getGalleryImageTitle(item, index) {
   if (item && typeof item === "object" && !Array.isArray(item)) {
-    return String(item.title || item.name || item.label || getDefaultGalleryImageTitle(index));
+    if (typeof item.title === "string") return item.title;
+    if (typeof item.name === "string") return item.name;
+    if (typeof item.label === "string") return item.label;
   }
   return getDefaultGalleryImageTitle(index);
 }
@@ -1224,6 +1232,11 @@ function GalleryImageRow({ productId, img, index, isDragging, dropClass, uploadi
             className="editor-gallery-name-input"
             value={imageTitle}
             onChange={(e) => onNameChange(productId, index, e.target.value)}
+            onBlur={(e) => {
+              const trimmed = e.target.value.trim();
+              if (!trimmed) onNameChange(productId, index, getDefaultGalleryImageTitle(index));
+              else if (trimmed !== e.target.value) onNameChange(productId, index, trimmed);
+            }}
             placeholder={getDefaultGalleryImageTitle(index)}
             aria-label={`Carousel image ${index + 1} name`}
           />
@@ -12839,18 +12852,26 @@ button { cursor: pointer; }
   min-width: 0;
   width: 100%;
   height: 28px !important;
-  border: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
   background: transparent !important;
-  padding: 0 !important;
+  padding: 0 6px !important;
+  margin-left: -6px;
   color: #1d1d1f !important;
   font-size: 12.5px !important;
   font-weight: 950 !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.editor-gallery-name-input:hover {
+  background: rgba(0, 0, 0, .03) !important;
 }
 .editor-gallery-name-input:focus {
   box-shadow: none !important;
-  background: transparent !important;
+  background: #fff !important;
+  border-color: rgba(0, 0, 0, .18) !important;
+  outline: none !important;
 }
 .editor-image-link-button:hover,
 .editor-gallery-link-toggle:hover { background: #f5f5f7; }
