@@ -14475,11 +14475,11 @@ button { cursor: pointer; }
 .hd-logo-home-button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .hd-department-nav { max-width: 1534px; margin: 0 auto; display: flex; align-items: center; gap: 2px; padding: 0 11px; height: 40px; border-top: 1px solid #e5e5e5; overflow-x: auto; scrollbar-width: none; }
 .hd-department-nav::-webkit-scrollbar { display: none; }
-.hd-department-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 12px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #333; font: inherit; font-size: 14px; cursor: default; white-space: nowrap; }
-.hd-department-menu { font-weight: 700; color: #111; }
+.hd-department-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 12px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #9a9a9a; font: inherit; font-size: 14px; cursor: default; white-space: nowrap; }
+.hd-department-menu { font-weight: 600; color: #888; }
+.hd-department-link.is-link { color: #111; font-weight: 700; cursor: pointer; transition: color 0.15s ease; }
+.hd-department-link.is-link:hover { color: #f96302; text-decoration: underline; }
 .hd-department-link.active { border-bottom-color: #f96302; color: #111; font-weight: 700; }
-.hd-department-link.is-link { cursor: pointer; }
-.hd-department-link.is-link:hover { text-decoration: underline; }
 .category-editor-mode-toggle { display: flex; gap: 16px; margin: 0; padding: 22px 22px 0; }
 .category-editor-mode-toggle button { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .category-editor-mode-toggle button.active { border-color: #f96302; background: #fff4ec; color: #c44d00; }
