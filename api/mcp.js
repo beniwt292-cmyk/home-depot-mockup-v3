@@ -894,6 +894,22 @@ async function processRpcMessage(message) {
         };
       }
 
+      case "resources/list": {
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: { resources: [] }
+        };
+      }
+
+      case "prompts/list": {
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: { prompts: [] }
+        };
+      }
+
       case "tools/call": {
         const toolName = params?.name;
         const toolArgs = params?.arguments || {};
@@ -948,6 +964,10 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "GET") {
+    const accept = String(req.headers["accept"] || "").toLowerCase();
+    if (accept.includes("text/event-stream")) {
+      return res.status(405).json({ error: "SSE stream is not offered on GET; use POST for MCP JSON-RPC." });
+    }
     return res.status(200).json({
       ok: true,
       server: SERVER_INFO,
@@ -955,6 +975,17 @@ export default async function handler(req, res) {
       authRequired: Boolean(process.env.MCP_API_KEY),
       tools: TOOLS.map((t) => t.name)
     });
+  }
+
+  if (req.method === "DELETE") {
+    if (!isAuthorized(req)) {
+      return res.status(401).json({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32001, message: "Unauthorized. Provide a valid Bearer token or X-API-Key header." }
+      });
+    }
+    return res.status(204).end();
   }
 
   if (req.method !== "POST") {
