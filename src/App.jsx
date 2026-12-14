@@ -183,7 +183,7 @@ const FILTER_GROUPS = [
 const FRACTIONS = ["0", "1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8"];
 
 const SHOP_TYPE_OPTIONS = ["Custom", "Pre-Cut"];
-const DEFAULT_GALLERY_IMAGE_NAMES = ["Lifestyle Image", "Key Benefits", "What's in the Box"];
+const LEGACY_DEFAULT_GALLERY_IMAGE_NAMES = new Set(["lifestyle image", "key benefits", "what's in the box"]);
 const VENETA_LOGO_URL = "/veneta-logo.svg";
 
 
@@ -2982,6 +2982,8 @@ function ConfiguratorSettingsEditor({ schema, setSchema, product = null, isEdite
 
 // Keep keyboard focus and scrolling inside an open modal, then restore both.
 function useModalBehavior(onClose, selector) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     const panel = document.querySelector(selector);
     if (!panel) return undefined;
@@ -2996,7 +2998,7 @@ function useModalBehavior(onClose, selector) {
         // Let a section menu handle the first Escape, without dismissing the editor.
         if (panel.querySelector('.config-more-button[aria-expanded="true"]')) return;
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
       if (event.key === "Tab") {
         const elements = focusable();
@@ -3037,8 +3039,7 @@ function setAtPath(target, path, value) {
   node[path[path.length - 1]] = value;
 }
 
-function EditorPanel({ products, displayProducts, editorMode = "grid", setProducts, onClose, saveProducts, saveStatus, reloadProducts, placeholderNonBordered, setPlaceholderNonBordered, mockupSettings, setMockupSettings, bannerPresets = [], bannerPresetStatus = "", saveBannerPreset, loadBannerPreset, deleteBannerPreset, renameBannerPreset, reloadBannerPresets }) {
-  useModalBehavior(onClose, ".editor-panel");
+function EditorPanel({ products, displayProducts, editorMode = "grid", setProducts, onClose, onEditProductPdp, saveProducts, saveStatus, reloadProducts, placeholderNonBordered, setPlaceholderNonBordered, mockupSettings, setMockupSettings, bannerPresets = [], bannerPresetStatus = "", saveBannerPreset, loadBannerPreset, deleteBannerPreset, renameBannerPreset, reloadBannerPresets }) {
   const [newPresetName, setNewPresetName] = useState("");
   const [uploading, setUploading] = useState("");
   const [galleryDragging, setGalleryDragging] = useState(null);
@@ -3047,14 +3048,33 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
   const [openSections, setOpenSections] = useState({});
   const [editorSearch, setEditorSearch] = useState("");
   const [editedProductIds, setEditedProductIds] = useState(new Set());
-  const markProductEdited = (id) => setEditedProductIds((prev) => new Set(prev).add(id));
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+
+  const handleRequestClose = () => {
+    if (hasUnsavedChanges && !window.confirm("You have unsaved changes. Close the editor without saving?")) {
+      return;
+    }
+    onClose();
+  };
+  useModalBehavior(handleRequestClose, ".editor-panel");
+
+  const markProductEdited = (id) => {
+    setHasUnsavedChanges(true);
+    setEditedProductIds((prev) => new Set(prev).add(id));
+  };
   const updateProduct = (id, field, value) => {
     markProductEdited(id);
     setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, [field]: value } : p)));
   };
   const normalizeGallery = (value) => {
-    const source = Array.isArray(value) && value.length ? value : DEFAULT_GALLERY_IMAGE_NAMES.map((title) => ({ title, url: "" }));
-    return source.map((item, index) => createGalleryImageItem(item, index));
+    if (!Array.isArray(value) || !value.length) return [];
+    const isAllEmptyLegacyPlaceholders = value.every((item) => {
+      const url = getGalleryImageUrl(item).trim();
+      const rawTitle = item && typeof item === "object" ? (item.title ?? item.name ?? item.label ?? "") : "";
+      return !url && isLegacyDefaultGalleryImageTitle(rawTitle);
+    });
+    if (isAllEmptyLegacyPlaceholders) return [];
+    return value.map((item, index) => createGalleryImageItem(item, index));
   };
   const isConfiguratorEditor = editorMode === "configurator";
   const isProductEditor = editorMode === "product";
@@ -3287,8 +3307,9 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
 
   const addProduct = () => {
     const nextId = Math.max(0, ...products.map((p) => Number(p.id) || 0)) + 1;
-    setProducts((prev) => [{ id: nextId, badge: "Best Seller", brand: "Bali", name: "New Product Name", model: `MOCK-${nextId}`, category: "Roller Shades", light: "Light Filtering", lift: "Cordless", price: "99.00", was: "149.00", rating: 4.5, reviews: 0, imageUrl: "", hoverImageUrl: "", galleryImages: DEFAULT_GALLERY_IMAGE_NAMES.map((title) => ({ title, url: "" })), pickup: false, delivery: true, shopType: "Custom", referenceBorder: false, includeHoverInCarousel: true }, ...prev]);
+    setProducts((prev) => [{ id: nextId, badge: "Best Seller", brand: "Bali", name: "New Product Name", model: `MOCK-${nextId}`, category: "Roller Shades", light: "Light Filtering", lift: "Cordless", price: "99.00", was: "149.00", rating: 4.5, reviews: 0, imageUrl: "", hoverImageUrl: "", galleryImages: [], pickup: false, delivery: true, shopType: "Custom", referenceBorder: false, includeHoverInCarousel: true }, ...prev]);
     setExpandedProducts((prev) => new Set([nextId, ...prev]));
+    markProductEdited(nextId);
   };
 
   const duplicateProduct = (product) => {
@@ -3306,10 +3327,18 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
       return next;
     });
     setExpandedProducts((prev) => new Set([nextId, ...prev]));
-    setEditedProductIds((prev) => new Set(prev).add(nextId));
+    markProductEdited(nextId);
   };
 
-  const removeProduct = (id) => setProducts((prev) => prev.filter((p) => p.id !== id));
+  const removeProduct = (id) => {
+    const target = products.find((p) => p.id === id);
+    const label = target ? `${target.brand ? `${target.brand} ` : ""}${target.name || "this product"}` : "this product";
+    if (!window.confirm(`Remove "${label}"? You can still undo this by clicking Reload before saving.`)) {
+      return;
+    }
+    setHasUnsavedChanges(true);
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+  };
 
   const updateStockOptions = (id, updater) => {
     markProductEdited(id);
@@ -3518,6 +3547,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
 
   const updateCategoryPageField = (section, field, value) => {
     if (!setMockupSettings) return;
+    setHasUnsavedChanges(true);
     setMockupSettings((current) => {
       const pageSettings = mergeEditorPageSettings(current?.[editorPageKey]);
       return mergeMockupSettings({
@@ -3667,7 +3697,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
 
   if (isCategoryEditor) {
     return (
-      <div className="editor-overlay editor-overlay-product" onClick={onClose}>
+      <div className="editor-overlay editor-overlay-product" onClick={handleRequestClose}>
         <div className="editor-panel editor-panel-product editor-panel-configurator category-editor-panel" onClick={(e) => e.stopPropagation()}>
           <div className="editor-sticky-top">
             <div className="editor-header">
@@ -3676,11 +3706,12 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
                 <h2>{isHomeEditor ? "Home Page Editor" : isPaintEditor ? "Paint Page Editor" : "Category Page Editor"}</h2>
                 <p>{isHomeEditor ? "Edit the two sponsored tiles at the top of the home page. Fill out the template or upload one image for the whole tile." : isPaintEditor ? "Edit the Paint page top sponsored banner. Fill out the template or upload one image for the whole banner." : "Edit category page copy and campaign images. Logo assets are served from public files, while banner and hero images save with the category page data."}</p>
               </div>
-              <button onClick={onClose}><X size={22} /></button>
+              <button onClick={handleRequestClose} aria-label="Close editor"><X size={22} /></button>
             </div>
             <div className="editor-actions editor-actions-enhanced">
               <button onClick={handleEditorSave} className="save-action"><Save size={16} /> {isHomeEditor ? "Save Home Page" : isPaintEditor ? "Save Paint Page" : "Save Category Page"}</button>
-              <button onClick={reloadProducts} className="secondary-action"><RotateCcw size={16} /> Reload</button>
+              <button onClick={handleEditorReload} className="secondary-action"><RotateCcw size={16} /> Reload</button>
+              {hasUnsavedChanges ? <span className="editor-unsaved-badge">Unsaved changes</span> : null}
               {saveStatus && <span className="save-status">{saveStatus}</span>}
             </div>
           </div>
@@ -4151,20 +4182,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
                                   </div>
                                 </EditorAccordionSection>
                               );
-                            })() : normalizeShopType(p.shopType) === "Custom" ? (
-                              <EditorAccordionSection
-                                productId={p.id}
-                                sectionId="stock"
-                                title="Stock / Pre-Cut PDP Options"
-                                description="Set Shop Type to Pre-Cut to show fixed size, fulfillment, and Add to Cart controls on this product page."
-                                status="Custom product"
-                                isOpen={isEditorSectionOpen(p, "stock")}
-                                onToggle={() => toggleEditorSection(p, "stock")}
-                                className="editor-section-card-stock-muted"
-                              >
-                                <div className="editor-empty-state editor-section-empty-note">Switch Shop Type to Pre-Cut in Product Details to edit stock PDP options.</div>
-                              </EditorAccordionSection>
-                            ) : null) : null}
+                            })() : null) : null}
 
                             <EditorAccordionSection
                               productId={p.id}
@@ -4202,13 +4220,23 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
                               sectionId="carousel"
                               title="PDP Carousel Images"
                               description="Drag to reorder. Links stay hidden until you edit them."
-                              status={`${carouselCount} images`}
+                              status={`${carouselCount} ${carouselCount === 1 ? "image" : "images"}`}
                               isOpen={isEditorSectionOpen(p, "carousel")}
                               onToggle={() => toggleEditorSection(p, "carousel")}
                               className="editor-section-card-gallery"
                             >
                               <div className="editor-gallery-field editor-image-field">
                                 <div className="editor-gallery-manager">
+                                  <div className="editor-gallery-hover-row">
+                                    <div>
+                                      <strong>Include Hover Image in Carousel</strong>
+                                      <span>Show the product's hover image as the second thumbnail on the product page.</span>
+                                    </div>
+                                    <label className="apple-switch" aria-label="Toggle hover image in carousel">
+                                      <input type="checkbox" checked={p.includeHoverInCarousel !== false} onChange={(e) => updateProduct(p.id, "includeHoverInCarousel", e.target.checked)} />
+                                      <i />
+                                    </label>
+                                  </div>
                                   <div className="editor-gallery-title-row">
                                     <div><span>Manage the product page thumbnail carousel order.</span></div>
                                     <button type="button" className="editor-add-link-button" onClick={() => addGalleryUrl(p.id)}><Plus size={14} /> Add Link</button>
@@ -15645,6 +15673,165 @@ button { cursor: pointer; }
   .pdp-stock-grid .pdp-stock-hero-stage { width: 100% !important; }
   .config-section-visibility-row { flex-wrap: wrap; gap: 10px; }
   .config-section-visibility-actions { flex-wrap: wrap; }
+}
+
+/* Editor usability polish: consistent buttons, readable contrast, compact layout */
+.editor-fields label {
+  color: #3a3a3c !important;
+}
+.editor-fields input::placeholder,
+.editor-fields textarea::placeholder {
+  color: #8c8c91;
+}
+.editor-accordion-title-block span,
+.editor-image-asset-help {
+  color: #59595e !important;
+}
+.editor-image-asset-name,
+.editor-gallery-row-name {
+  color: #525257 !important;
+}
+.editor-fields label.editor-image-upload-button,
+.editor-fields label.editor-gallery-replace-button,
+.editor-image-link-button,
+.editor-gallery-link-toggle {
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
+  border-radius: 999px !important;
+}
+.editor-gallery-row-title span.editor-gallery-row-status {
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  border-radius: 999px !important;
+  padding: 4px 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.editor-gallery-row-title span.editor-gallery-row-status.ready {
+  color: #137333 !important;
+  background: #edf9f0 !important;
+}
+.editor-gallery-row-title span.editor-gallery-row-status.empty,
+.editor-gallery-row-title span.editor-gallery-row-status.uploading {
+  color: #525257 !important;
+  background: #eef0f3 !important;
+}
+.editor-actions .add-product-action {
+  background: #1d1d1f !important;
+  color: #fff !important;
+  border: 1px solid #1d1d1f !important;
+}
+.editor-actions .add-product-action:hover {
+  background: #333336 !important;
+  border-color: #333336 !important;
+}
+.editor-unsaved-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #fff4e5;
+  color: #b54708;
+  border: 1px solid #f7d3a8;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.editor-reference-mode-wrap.editor-reference-mode-inline {
+  padding: 0 0 6px !important;
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+.editor-reference-mode-inline .editor-reference-mode-card {
+  min-height: 54px !important;
+  padding: 10px 14px !important;
+  border-radius: 16px !important;
+  gap: 12px !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.04) !important;
+}
+.editor-reference-mode-inline .editor-reference-mode-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+}
+.editor-reference-mode-inline .editor-reference-mode-copy strong {
+  font-size: 13px !important;
+}
+.editor-reference-mode-inline .editor-reference-mode-copy span {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #525257 !important;
+}
+.editor-pdp-shortcut-button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.12);
+  background: #fff;
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.editor-pdp-shortcut-button:hover {
+  background: #f5f5f7;
+  border-color: rgba(0,0,0,.2);
+}
+.editor-card-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.editor-card-action-bar .editor-more-remove {
+  width: auto !important;
+  margin-top: 0 !important;
+  min-height: 34px;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  align-items: center;
+}
+.editor-gallery-hover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #f5f5f7;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.editor-gallery-hover-row strong {
+  display: block;
+  color: #1d1d1f;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.editor-gallery-hover-row span {
+  display: block;
+  color: #525257 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  margin-top: 2px;
+  text-transform: none;
 }
 
 `;
