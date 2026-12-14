@@ -21,6 +21,12 @@
   color: #fff;
 }
 
+#root .hd-sponsored-shop {
+  width: fit-content;
+  padding: 0 0 6px;
+  margin-left: calc(var(--sponsored-shop-margin-left) + 26px);
+}
+
 #root .hd-sponsored-veneta-banner .hd-sponsored-shop {
   color: #fff;
   border-bottom-color: #fff;
@@ -76,16 +82,27 @@
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) h2 {
   color: #fff;
-  font-size: 22px;
-  line-height: 1.04;
+  font-size: 20px;
+  line-height: 1.32;
+  letter-spacing: 0.04em;
+  padding: 12px 0;
+}
+
+#root .hd-category-side-ad button {
+  align-self: center;
+  width: fit-content;
+  min-height: 0;
+  margin: 0 auto 24px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid currentColor;
+}
+
+#root .hd-category-side-ad button::after {
+  display: none;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) button {
   color: #fff;
-}
-
-#root .hd-category-side-ad:not(.hd-paint-side-ad) button::after {
-  background: #fff;
 }
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) button:hover {
