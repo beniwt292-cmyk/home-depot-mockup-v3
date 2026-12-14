@@ -4,7 +4,7 @@
 /* 1. Window Treatments Category Page — Top VENETA Sponsored Strip */
 #root .hd-category-sponsored-banner.hd-sponsored-veneta-banner {
   background: #000;
-  border-color: #1f1f1f;
+  border: 0;
   color: #fff;
 }
 
@@ -50,7 +50,7 @@
       (:not(.hd-paint-side-ad) keeps the Olympic Paint page side ad unchanged) */
 #root .hd-category-side-ad:not(.hd-paint-side-ad) {
   background: #000;
-  border-color: #1f1f1f;
+  border: 0;
   color: #fff;
 }
 
@@ -122,7 +122,7 @@
 /* 3. Home Page — Row 2 Full-Width VENETA Sponsored Strip */
 #root .hd-home-sponsored-strip:not(.hd-home-full-img-tile) {
   background: #000;
-  border-color: #1f1f1f;
+  border: 0;
   color: #fff;
 }
 
