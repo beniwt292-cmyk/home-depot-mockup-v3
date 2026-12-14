@@ -3674,7 +3674,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
 
           <div className="category-editor-workspace">
             <div className="category-editor-controls" aria-label="Category page editable fields">
-              {isHomeEditor ? [["sponsoredMain", "Sponsored tile 1", "Large top tile", "about 1000 x 340 px"], ["sponsoredSecond", "Sponsored tile 2", "Small tile, second row", "about 500 x 250 px"]].map(([section, title, subtitle, size]) => (
+              {isHomeEditor ? [["sponsoredMain", "Sponsored tile 1", "Top-left hero banner", "about 860 x 250 px"], ["sponsoredSecond", "Sponsored tile 2", "Full-width sponsored strip", "about 1280 x 116 px"]].map(([section, title, subtitle, size]) => (
               <section key={section} className="editor-card apple-editor-card editor-card-expanded category-editor-card">
                 <div className="category-editor-section-head"><span>{title}</span><strong>{subtitle}</strong></div>
                 <div className="category-editor-mode-toggle" role="radiogroup" aria-label={`${title} type`}>
@@ -3686,7 +3686,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
                 {categoryPageEditor[section].mode === "image" ? (
                   <div className="category-editor-grid">
                     {renderCategoryImageField(section, "fullImageUrl", "Full tile image", `Replaces the whole tile. Best size: ${size}. The image fills the tile and may be trimmed at the edges.`)}
-                    {renderImageFraming(section, section === "sponsoredMain" ? 1000 / 340 : 2)}
+                    {renderImageFraming(section, section === "sponsoredMain" ? 860 / 250 : 1280 / 116)}
                     {renderCategoryTextField(section, "ctaUrl", "Click destination")}
                   </div>
                 ) : (
@@ -3699,7 +3699,7 @@ function EditorPanel({ products, displayProducts, editorMode = "grid", setProduc
                     {renderCategoryTextField(section, "ctaUrl", "CTA destination")}
                     {renderCategoryImageField(section, "logoUrl", "Brand logo", "Optional. If empty, the brand name shows as text.")}
                     {renderCategoryImageField(section, "imageUrl", "Tile image", "Optional. If empty, the linked product's main image is used.")}
-                    {renderImageFraming(section, section === "sponsoredMain" ? 1.3 : 0.8, "tileImage", categoryPageEditor[section].imageUrl || (products || []).find((p) => String(p?.model || "").trim() === String(categoryPageEditor[section].productModel || "").trim())?.imageUrl || "")}
+                    {renderImageFraming(section, section === "sponsoredMain" ? 1.5 : 1.75, "tileImage", categoryPageEditor[section].imageUrl || (products || []).find((p) => String(p?.model || "").trim() === String(categoryPageEditor[section].productModel || "").trim())?.imageUrl || "")}
                   </div>
                 )}
               </section>
