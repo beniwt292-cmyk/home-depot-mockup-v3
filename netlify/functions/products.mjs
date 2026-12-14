@@ -42,7 +42,7 @@ export default async function handler(request) {
     });
   }
 
-  const store = getStore(STORE_NAME);
+  const store = getStore({ name: STORE_NAME, consistency: "strong" });
 
   try {
     if (request.method === "GET") {

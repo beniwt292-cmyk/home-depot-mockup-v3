@@ -88,13 +88,13 @@
 
 #root .hd-category-side-ad:not(.hd-paint-side-ad) h2 {
   color: #fff;
-  font-size: 23px;
+  font-size: 21px;
   line-height: 1.42;
-  letter-spacing: 0.03em;
-  max-width: 164px;
+  letter-spacing: 0.02em;
+  max-width: 196px;
   margin: auto auto;
   padding: 0;
-  text-wrap: balance;
+  white-space: pre-line;
 }
 
 #root .hd-category-side-ad button {
