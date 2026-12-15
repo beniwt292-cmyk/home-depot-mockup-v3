@@ -287,17 +287,24 @@ body.hd-demo-mode .hd-editor-main-button {
   background: #e05600;
 }
 
-#root .editor-overlay .editor-compact-summary:has(.editor-card-select-wrap) {
-  grid-template-columns: 24px 72px minmax(0, 1fr) auto !important;
-  align-items: center !important;
+#root .editor-overlay .editor-compact-preview {
+  position: relative !important;
 }
 
 .editor-card-select-wrap {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-right: 0;
-  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
 }
 
 .editor-card-select-checkbox {

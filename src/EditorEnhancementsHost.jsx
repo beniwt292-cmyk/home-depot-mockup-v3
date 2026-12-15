@@ -583,9 +583,9 @@ export default function EditorEnhancementsHost() {
       cards.forEach((card, index) => {
         const prod = visible[index];
         if (!prod) return;
-        const summary = card.querySelector(".editor-compact-summary");
-        if (!summary) return;
-        let wrap = summary.querySelector(".editor-card-select-wrap");
+        const preview = card.querySelector(".editor-compact-preview");
+        if (!preview) return;
+        let wrap = preview.querySelector(".editor-card-select-wrap");
         if (!wrap) {
           wrap = document.createElement("label");
           wrap.className = "editor-card-select-wrap";
@@ -604,7 +604,7 @@ export default function EditorEnhancementsHost() {
             });
           });
           wrap.appendChild(cb);
-          summary.insertBefore(wrap, summary.firstChild);
+          preview.appendChild(wrap);
         }
         const cb = wrap.querySelector("input");
         if (cb) {
