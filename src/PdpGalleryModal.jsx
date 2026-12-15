@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 function normalizeImgUrl(url) {
   if (!url) return "";
@@ -112,7 +112,6 @@ export default function PdpGalleryModalHost() {
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
 
-      // Ignore clicks inside the modal itself.
       if (target.closest(".pdp-gallery-modal-backdrop")) return;
 
       // Trigger 1: Clicking the +N remaining carousel images tile (Custom or Stock PDP).
@@ -147,7 +146,6 @@ export default function PdpGalleryModalHost() {
 
       let startIndex = 0;
       if (isOverlayTile) {
-        // Open directly to the 6th image (the first of the "+N" remaining images).
         startIndex = Math.min(5, resolvedImages.length - 1);
       } else if (heroStage) {
         const heroImg = heroStage.querySelector("img");
@@ -257,21 +255,19 @@ export default function PdpGalleryModalHost() {
       }}
     >
       <div className="pdp-gallery-modal-dialog">
-        <div className="pdp-gallery-modal-header">
-          <div className="pdp-gallery-modal-tabs" role="tablist" aria-label="Product media">
-            <button type="button" role="tab" aria-selected="true" className="pdp-gallery-modal-tab active">
-              Images ({images.length})
-            </button>
-          </div>
-          <button
-            type="button"
-            className="pdp-gallery-modal-close"
-            onClick={closeModal}
-            aria-label="Close image gallery"
-          >
-            <X size={22} />
-          </button>
-        </div>
+        <button
+          type="button"
+          className="pdp-gallery-modal-close"
+          onClick={closeModal}
+          aria-label="Close image gallery"
+        >
+          <X size={20} strokeWidth={3} />
+        </button>
+
+        <header className="pdp-gallery-modal-header">
+          <div className="pdp-gallery-modal-brand">{brand}</div>
+          <h2 className="pdp-gallery-modal-title">{title}</h2>
+        </header>
 
         <div className="pdp-gallery-modal-body">
           <div className="pdp-gallery-modal-viewer">
@@ -282,7 +278,7 @@ export default function PdpGalleryModalHost() {
                 onClick={goPrev}
                 aria-label="Previous image"
               >
-                <ArrowLeft size={20} />
+                <ChevronLeft size={24} strokeWidth={2.2} />
               </button>
             ) : null}
 
@@ -309,30 +305,13 @@ export default function PdpGalleryModalHost() {
                 onClick={goNext}
                 aria-label="Next image"
               >
-                <ArrowRight size={20} />
+                <ChevronRight size={24} strokeWidth={2.2} />
               </button>
             ) : null}
-
-            <div className="pdp-gallery-modal-footer-bar">
-              <span className="pdp-gallery-modal-counter">
-                Image {activeIndex + 1} of {images.length}
-              </span>
-              <button
-                type="button"
-                className="pdp-gallery-modal-zoom-btn"
-                onClick={() => setIsZoomed((current) => !current)}
-              >
-                {isZoomed ? <ZoomOut size={15} /> : <ZoomIn size={15} />}
-                {isZoomed ? "Reset Zoom" : "Click Image to Zoom"}
-              </button>
-            </div>
           </div>
 
-          <aside className="pdp-gallery-modal-sidebar" aria-label="All product images">
-            <div className="pdp-gallery-modal-product-meta">
-              <div className="pdp-gallery-modal-brand">{brand}</div>
-              <div className="pdp-gallery-modal-title">{title}</div>
-            </div>
+          <aside className="pdp-gallery-modal-sidebar" aria-label="Product Images">
+            <div className="pdp-gallery-modal-section-label">Product Images</div>
             <div className="pdp-gallery-modal-grid">
               {images.map((thumb, index) => (
                 <button
@@ -344,7 +323,9 @@ export default function PdpGalleryModalHost() {
                   aria-label={`View image ${index + 1} of ${images.length}`}
                   aria-current={activeIndex === index ? "true" : undefined}
                 >
-                  <img src={thumb} alt="" />
+                  <span className="pdp-gallery-modal-thumb-box">
+                    <img src={thumb} alt="" />
+                  </span>
                 </button>
               ))}
             </div>
