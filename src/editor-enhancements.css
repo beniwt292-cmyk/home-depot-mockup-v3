@@ -60,8 +60,9 @@ body.hd-demo-mode .hd-editor-main-button {
 }
 
 /* Move secondary actions (Expand All, Collapse All, Reload, Reset) & Reference Only card into More menu */
-#root .editor-overlay .editor-actions-enhanced .secondary-action,
-#root .editor-overlay .editor-reference-mode-wrap {
+html body #root .editor-overlay .editor-panel .editor-actions.editor-actions-enhanced > button.secondary-action,
+html body #root .editor-overlay .editor-panel .editor-actions.editor-actions-enhanced button.secondary-action,
+html body #root .editor-overlay .editor-reference-mode-wrap {
   display: none !important;
 }
 
