@@ -36,8 +36,7 @@ body.hd-demo-mode .hd-editor-main-button {
 }
 
 /* 2. Docked Right Side-Drawer Mode */
-.hd-root .editor-overlay.is-docked,
-.editor-overlay.is-docked {
+#root .editor-overlay.is-docked {
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -47,8 +46,7 @@ body.hd-demo-mode .hd-editor-main-button {
   pointer-events: none !important;
 }
 
-.hd-root .editor-overlay.is-docked .editor-panel,
-.editor-overlay.is-docked .editor-panel {
+#root .editor-overlay.is-docked .editor-panel {
   pointer-events: auto !important;
   width: min(560px, 46vw) !important;
   max-width: 96vw !important;
@@ -61,22 +59,20 @@ body.hd-demo-mode .hd-editor-main-button {
   margin: 0 !important;
 }
 
-.hd-root .editor-overlay.is-docked .category-editor-grid,
-.hd-root .editor-overlay.is-docked .editor-section-grid,
-.hd-root .editor-overlay.is-docked .editor-section-grid-images {
+#root .editor-overlay.is-docked .category-editor-grid,
+#root .editor-overlay.is-docked .editor-section-grid,
+#root .editor-overlay.is-docked .editor-section-grid-images {
   grid-template-columns: 1fr !important;
 }
 
 /* 3. Hold-to-Peek Mode */
-.hd-root .editor-overlay.is-peeking,
-.editor-overlay.is-peeking {
+#root .editor-overlay.is-peeking {
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-.hd-root .editor-overlay.is-peeking .editor-panel,
-.editor-overlay.is-peeking .editor-panel {
+#root .editor-overlay.is-peeking .editor-panel {
   opacity: 0.06 !important;
   transition: opacity 0.14s ease;
 }
@@ -291,9 +287,8 @@ body.hd-demo-mode .hd-editor-main-button {
   background: #e05600;
 }
 
-.hd-root .editor-compact-summary:has(.editor-card-select-wrap),
-.editor-compact-summary:has(.editor-card-select-wrap) {
-  grid-template-columns: 24px 68px minmax(0, 1fr) auto !important;
+#root .editor-overlay .editor-compact-summary:has(.editor-card-select-wrap) {
+  grid-template-columns: 24px 72px minmax(0, 1fr) auto !important;
   align-items: center !important;
 }
 
