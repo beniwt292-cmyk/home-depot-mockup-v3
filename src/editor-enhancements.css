@@ -764,3 +764,54 @@ html body #root .editor-overlay .editor-reference-mode-wrap {
   color: #71717a;
   font-size: 14px;
 }
+
+/* Fix tiny editor product thumbnails: remove inherited 16px .product-image img padding */
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-compact .editor-compact-summary,
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary,
+#root .editor-overlay.editor-overlay-product .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary {
+  grid-template-columns: 88px minmax(0, 1fr) auto !important;
+}
+
+#root .editor-overlay.editor-overlay-product .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary.config-product-summary {
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview,
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-compact .editor-compact-preview,
+#root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded .editor-compact-preview {
+  width: 88px !important;
+  height: 88px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview .product-image {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border-radius: 11px !important;
+}
+
+#root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview .product-image img {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  border-radius: 11px !important;
+}
+
+@media (max-width: 720px) {
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-compact .editor-compact-summary,
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary,
+  #root .editor-overlay.editor-overlay-product .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary {
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+  }
+
+  #root .editor-overlay .editor-card.apple-editor-card .editor-compact-preview,
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-compact .editor-compact-preview,
+  #root .editor-overlay .editor-card.apple-editor-card.editor-card-expanded .editor-compact-preview {
+    width: 72px !important;
+    height: 72px !important;
+  }
+}
