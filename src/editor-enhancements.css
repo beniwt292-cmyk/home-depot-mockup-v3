@@ -250,11 +250,10 @@ html body #root .editor-overlay .editor-reference-mode-wrap {
 }
 
 .editor-more-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 12000;
-  min-width: 230px;
+  position: fixed;
+  z-index: 15000;
+  width: 240px;
+  max-width: calc(100vw - 24px);
   padding: 6px;
   border-radius: 10px;
   border: 1px solid #e4e4e7;
@@ -263,6 +262,8 @@ html body #root .editor-overlay .editor-reference-mode-wrap {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
 }
 
 .editor-more-item {
@@ -814,4 +815,58 @@ html body #root .editor-overlay .editor-reference-mode-wrap {
     width: 72px !important;
     height: 72px !important;
   }
+}
+
+/* Fix 2: Give Product Name full breathing room in Docked mode by placing Border toggle & chevron on their own clean footer row */
+#root .editor-overlay.is-docked .editor-card.apple-editor-card.editor-card-compact .editor-compact-summary,
+#root .editor-overlay.is-docked .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary,
+#root .editor-overlay.is-docked.editor-overlay-product .editor-card.apple-editor-card.editor-card-expanded .editor-compact-summary {
+  grid-template-columns: 76px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 12px !important;
+  padding: 14px !important;
+}
+
+#root .editor-overlay.is-docked .editor-card.apple-editor-card .editor-compact-preview,
+#root .editor-overlay.is-docked .editor-card.apple-editor-card.editor-card-compact .editor-compact-preview,
+#root .editor-overlay.is-docked .editor-card.apple-editor-card.editor-card-expanded .editor-compact-preview {
+  width: 76px !important;
+  height: 76px !important;
+}
+
+#root .editor-overlay.is-docked .editor-compact-controls {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  justify-content: space-between !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Fix 3: Prevent PDP Carousel "Ready" badge from crowding or overlapping the red remove (x) button */
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-url-row {
+  grid-template-columns: 26px 52px minmax(0, 1fr) 32px !important;
+  gap: 12px !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-actions {
+  width: 32px !important;
+  min-width: 32px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-title {
+  margin-right: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-title span {
+  white-space: nowrap !important;
+}
+
+/* Fix 4: Use a balanced 2-column grid for Product Details in Full View Quick Edit (only Brand & Badge are shown) */
+#root .editor-overlay.is-quick-edit:not(.is-docked) .editor-section-stack .editor-section-card:not(.editor-section-card-images):not(.editor-section-card-gallery):not(.editor-section-card-stock) .editor-section-grid:not(.editor-section-grid-pricing) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }

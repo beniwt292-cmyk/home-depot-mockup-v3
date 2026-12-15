@@ -400,6 +400,7 @@ export default function EditorEnhancementsHost() {
   });
   const [bulkMode, setBulkMode] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [moreMenuPos, setMoreMenuPos] = useState({ top: 0, left: 0 });
 
   const [portalContainer, setPortalContainer] = useState(null);
   const [editorMode, setEditorMode] = useState("grid");
@@ -413,6 +414,7 @@ export default function EditorEnhancementsHost() {
   const [libraryCallback, setLibraryCallback] = useState(null);
 
   const panelRef = useRef(null);
+  const moreButtonRef = useRef(null);
   const moreMenuRef = useRef(null);
   const lastSerializedRef = useRef("");
   const lastSnapshotAtRef = useRef(0);
@@ -434,11 +436,30 @@ export default function EditorEnhancementsHost() {
     return () => window.clearTimeout(timer);
   }, [demoToastVisible]);
 
-  // Close More menu on outside click or Escape
+  // Position More menu inside viewport/panel bounds and close on outside click, resize, or Escape
   useEffect(() => {
     if (!moreMenuOpen) return undefined;
+    const updateMenuPosition = () => {
+      const btn = moreButtonRef.current;
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const panelEl = panelRef.current || document.querySelector(".editor-panel");
+      const panelRect = panelEl?.getBoundingClientRect();
+      const menuWidth = 240;
+      const minLeft = Math.max(12, panelRect ? panelRect.left + 12 : 12);
+      const maxLeft = Math.min(
+        window.innerWidth - menuWidth - 12,
+        panelRect ? panelRect.right - menuWidth - 12 : window.innerWidth - menuWidth - 12
+      );
+      const preferredLeft = rect.right - menuWidth;
+      const clampedLeft = Math.max(minLeft, Math.min(preferredLeft, Math.max(minLeft, maxLeft)));
+      setMoreMenuPos({ top: rect.bottom + 6, left: clampedLeft });
+    };
+    updateMenuPosition();
     const onPointerDown = (e) => {
-      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target)) {
+      const inMenu = moreMenuRef.current && moreMenuRef.current.contains(e.target);
+      const inBtn = moreButtonRef.current && moreButtonRef.current.contains(e.target);
+      if (!inMenu && !inBtn) {
         setMoreMenuOpen(false);
       }
     };
@@ -447,11 +468,13 @@ export default function EditorEnhancementsHost() {
     };
     document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", updateMenuPosition);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", updateMenuPosition);
     };
-  }, [moreMenuOpen]);
+  }, [moreMenuOpen, isDocked]);
 
   // Global Demo Mode shortcuts: Ctrl+Shift+E and double-click Home Depot logo
   useEffect(() => {
@@ -990,8 +1013,9 @@ export default function EditorEnhancementsHost() {
                     <span>Peek</span>
                   </button>
 
-                  <div className="editor-more-wrap" ref={moreMenuRef}>
+                  <div className="editor-more-wrap">
                     <button
+                      ref={moreButtonRef}
                       type="button"
                       className={`editor-utility-btn editor-utility-btn-icon ${moreMenuOpen ? "active" : ""}`}
                       onClick={() => setMoreMenuOpen((open) => !open)}
@@ -1003,50 +1027,58 @@ export default function EditorEnhancementsHost() {
                       <MoreHorizontal size={15} />
                     </button>
 
-                    {moreMenuOpen ? (
-                      <div className="editor-more-menu" role="menu">
-                        <button type="button" role="menuitem" className="editor-more-item" onClick={handleToggleDemoMode}>
-                          {demoMode ? <Eye size={14} /> : <EyeOff size={14} />}
-                          <span>Clean Demo Mode</span>
-                          <span className={`editor-more-pill ${demoMode ? "on" : ""}`}>{demoMode ? "On" : "Off"}</span>
-                        </button>
-
-                        {editorMode === "grid" ? (
-                          <>
-                            <button type="button" role="menuitem" className="editor-more-item" onClick={handleToggleReferenceOnly}>
-                              <Package size={14} />
-                              <span>Reference Products Only</span>
-                              <span className={`editor-more-pill ${referenceOnlyActive ? "on" : ""}`}>{referenceOnlyActive ? "On" : "Off"}</span>
+                    {moreMenuOpen
+                      ? createPortal(
+                          <div
+                            ref={moreMenuRef}
+                            className="editor-more-menu"
+                            role="menu"
+                            style={{ top: `${moreMenuPos.top}px`, left: `${moreMenuPos.left}px` }}
+                          >
+                            <button type="button" role="menuitem" className="editor-more-item" onClick={handleToggleDemoMode}>
+                              {demoMode ? <Eye size={14} /> : <EyeOff size={14} />}
+                              <span>Clean Demo Mode</span>
+                              <span className={`editor-more-pill ${demoMode ? "on" : ""}`}>{demoMode ? "On" : "Off"}</span>
                             </button>
+
+                            {editorMode === "grid" ? (
+                              <>
+                                <button type="button" role="menuitem" className="editor-more-item" onClick={handleToggleReferenceOnly}>
+                                  <Package size={14} />
+                                  <span>Reference Products Only</span>
+                                  <span className={`editor-more-pill ${referenceOnlyActive ? "on" : ""}`}>{referenceOnlyActive ? "On" : "Off"}</span>
+                                </button>
+                                <div className="editor-more-divider" />
+                                <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Expand All")}>
+                                  <ChevronDown size={14} />
+                                  <span>Expand All Products</span>
+                                </button>
+                                <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Collapse All")}>
+                                  <ChevronUp size={14} />
+                                  <span>Collapse All Products</span>
+                                </button>
+                              </>
+                            ) : null}
+
+                            {editorMode === "configurator" ? (
+                              <>
+                                <div className="editor-more-divider" />
+                                <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Reset Product Defaults")}>
+                                  <Layers size={14} />
+                                  <span>Reset Product Defaults</span>
+                                </button>
+                              </>
+                            ) : null}
+
                             <div className="editor-more-divider" />
-                            <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Expand All")}>
-                              <ChevronDown size={14} />
-                              <span>Expand All Products</span>
+                            <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Reload")}>
+                              <RotateCcw size={14} />
+                              <span>Reload Saved Data</span>
                             </button>
-                            <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Collapse All")}>
-                              <ChevronUp size={14} />
-                              <span>Collapse All Products</span>
-                            </button>
-                          </>
-                        ) : null}
-
-                        {editorMode === "configurator" ? (
-                          <>
-                            <div className="editor-more-divider" />
-                            <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Reset Product Defaults")}>
-                              <Layers size={14} />
-                              <span>Reset Product Defaults</span>
-                            </button>
-                          </>
-                        ) : null}
-
-                        <div className="editor-more-divider" />
-                        <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Reload")}>
-                          <RotateCcw size={14} />
-                          <span>Reload Saved Data</span>
-                        </button>
-                      </div>
-                    ) : null}
+                          </div>,
+                          document.body
+                        )
+                      : null}
                   </div>
                 </div>
               </div>
