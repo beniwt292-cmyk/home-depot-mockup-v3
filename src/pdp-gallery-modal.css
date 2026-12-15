@@ -1,0 +1,339 @@
+/* Home Depot PDP Image Gallery Lightbox Modal */
+.pdp-shot-hero-stage {
+  cursor: zoom-in;
+}
+
+.pdp-shot-thumb-btn:has(.pdp-shot-thumb-overlay),
+.pdp-stock-thumb-btn:has(.pdp-shot-thumb-overlay) {
+  cursor: pointer;
+}
+
+.pdp-gallery-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(0, 0, 0, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.pdp-gallery-modal-dialog {
+  width: min(1120px, 95vw);
+  height: min(760px, 90vh);
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #222222;
+  font-family: inherit;
+}
+
+.pdp-gallery-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 24px;
+  min-height: 54px;
+  border-bottom: 1px solid #e5e5e5;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.pdp-gallery-modal-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  height: 54px;
+}
+
+.pdp-gallery-modal-tab {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #555555;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pdp-gallery-modal-tab.active {
+  color: #222222;
+}
+
+.pdp-gallery-modal-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #f96302;
+}
+
+.pdp-gallery-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #333333;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pdp-gallery-modal-close:hover {
+  background: #f2f2f2;
+  color: #000000;
+}
+
+.pdp-gallery-modal-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  background: #ffffff;
+}
+
+.pdp-gallery-modal-viewer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px 64px 58px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.pdp-gallery-modal-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.pdp-gallery-modal-stage.zoomed {
+  cursor: zoom-out;
+}
+
+.pdp-gallery-modal-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.18s ease-out;
+}
+
+.pdp-gallery-modal-stage.zoomed img {
+  transform: scale(2);
+}
+
+.pdp-gallery-modal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #d9d9d9;
+  background: rgba(255, 255, 255, 0.96);
+  color: #222222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.pdp-gallery-modal-arrow.left {
+  left: 16px;
+}
+
+.pdp-gallery-modal-arrow.right {
+  right: 16px;
+}
+
+.pdp-gallery-modal-arrow:hover {
+  border-color: #f96302;
+  color: #f96302;
+  background: #ffffff;
+}
+
+.pdp-gallery-modal-footer-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.pdp-gallery-modal-counter {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555555;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  padding: 5px 12px;
+  pointer-events: auto;
+}
+
+.pdp-gallery-modal-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+  background: #ffffff;
+  border: 1px solid #d5d5d5;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pdp-gallery-modal-zoom-btn:hover {
+  border-color: #f96302;
+  color: #f96302;
+}
+
+.pdp-gallery-modal-sidebar {
+  border-left: 1px solid #e5e5e5;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pdp-gallery-modal-product-meta {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.pdp-gallery-modal-brand {
+  font-size: 12px;
+  font-weight: 700;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.pdp-gallery-modal-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222222;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pdp-gallery-modal-grid {
+  padding: 14px 16px 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.pdp-gallery-modal-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid #d8d8d8;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pdp-gallery-modal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pdp-gallery-modal-thumb:hover {
+  border-color: #f96302;
+}
+
+.pdp-gallery-modal-thumb.active {
+  border: 2px solid #f96302;
+  box-shadow: 0 0 0 2px rgba(249, 99, 2, 0.16);
+}
+
+@media (max-width: 860px) {
+  .pdp-gallery-modal-backdrop {
+    padding: 10px;
+  }
+
+  .pdp-gallery-modal-dialog {
+    width: 100%;
+    height: min(92vh, 820px);
+  }
+
+  .pdp-gallery-modal-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .pdp-gallery-modal-viewer {
+    padding: 14px 48px 52px;
+  }
+
+  .pdp-gallery-modal-sidebar {
+    border-left: 0;
+    border-top: 1px solid #e5e5e5;
+    max-height: 210px;
+  }
+
+  .pdp-gallery-modal-product-meta {
+    display: none;
+  }
+
+  .pdp-gallery-modal-grid {
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    padding: 12px;
+    gap: 8px;
+  }
+}
