@@ -3,14 +3,22 @@ import { createPortal } from "react-dom";
 import {
   Check,
   CheckSquare,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Eye,
   EyeOff,
   Images,
+  Layers,
   Maximize2,
+  MoreHorizontal,
+  Package,
   PanelRight,
   Redo2,
+  RotateCcw,
   Search,
+  SlidersHorizontal,
+  Sparkles,
   Square,
   Undo2,
   X
@@ -232,7 +240,7 @@ function ImageLibraryModal({ isOpen, images = [], onClose, onPickUrl }) {
   );
 }
 
-function BulkEditBar({ products, selectedIds, onSelectAll, onClearSelection, onApplyBulk, bulkFeedback }) {
+function BulkEditBar({ products, selectedIds, onSelectAll, onClearSelection, onApplyBulk, onExitBulk, bulkFeedback }) {
   const [promoText, setPromoText] = useState("");
   const [badgeValue, setBadgeValue] = useState("__keep__");
   const [discountPct, setDiscountPct] = useState("");
@@ -290,9 +298,17 @@ function BulkEditBar({ products, selectedIds, onSelectAll, onClearSelection, onA
           </>
         ) : (
           <span className="editor-bulk-hint">
-            {bulkFeedback || "Select products below (or click Select All) to bulk-edit promos, discounts, badges, or collection tags."}
+            {bulkFeedback || "Check products below to update promos, discounts, badges, or tags at once."}
           </span>
         )}
+        <button
+          type="button"
+          className="editor-bulk-done-btn"
+          onClick={onExitBulk}
+          title="Exit Bulk Edit mode"
+        >
+          Done
+        </button>
       </div>
 
       {selectedCount > 0 ? (
@@ -379,6 +395,12 @@ export default function EditorEnhancementsHost() {
   });
   const [isPeeking, setIsPeeking] = useState(false);
 
+  const [quickEditMode, setQuickEditMode] = useState(() => {
+    try { return window.localStorage.getItem("hd_editor_view_mode") !== "all"; } catch { return true; }
+  });
+  const [bulkMode, setBulkMode] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+
   const [portalContainer, setPortalContainer] = useState(null);
   const [editorMode, setEditorMode] = useState("grid");
   const [editorMounted, setEditorMounted] = useState(false);
@@ -391,6 +413,7 @@ export default function EditorEnhancementsHost() {
   const [libraryCallback, setLibraryCallback] = useState(null);
 
   const panelRef = useRef(null);
+  const moreMenuRef = useRef(null);
   const lastSerializedRef = useRef("");
   const lastSnapshotAtRef = useRef(0);
 
@@ -410,6 +433,25 @@ export default function EditorEnhancementsHost() {
     const timer = window.setTimeout(() => setDemoToastVisible(false), 5500);
     return () => window.clearTimeout(timer);
   }, [demoToastVisible]);
+
+  // Close More menu on outside click or Escape
+  useEffect(() => {
+    if (!moreMenuOpen) return undefined;
+    const onPointerDown = (e) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target)) {
+        setMoreMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMoreMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [moreMenuOpen]);
 
   // Global Demo Mode shortcuts: Ctrl+Shift+E and double-click Home Depot logo
   useEffect(() => {
@@ -462,7 +504,6 @@ export default function EditorEnhancementsHost() {
         }
         setPortalContainer((prev) => (prev === host ? prev : host));
 
-        // Capture initial baseline snapshot for Undo
         if (props?.products && !lastSerializedRef.current) {
           try {
             lastSerializedRef.current = JSON.stringify({
@@ -476,6 +517,8 @@ export default function EditorEnhancementsHost() {
         setEditorMounted(false);
         setPortalContainer(null);
         setIsPeeking(false);
+        setBulkMode(false);
+        setMoreMenuOpen(false);
         setSelectedIds(new Set());
         setUndoStack([]);
         setRedoStack([]);
@@ -489,13 +532,15 @@ export default function EditorEnhancementsHost() {
     return () => observer.disconnect();
   }, []);
 
-  // Sync Docked & Peeking classes onto .editor-overlay
+  // Sync Docked, Peeking, Quick Edit, and Bulk Mode classes onto .editor-overlay
   useEffect(() => {
     const overlay = document.querySelector(".editor-overlay");
     if (!overlay) return;
     overlay.classList.toggle("is-docked", isDocked);
     overlay.classList.toggle("is-peeking", isPeeking);
-  }, [isDocked, isPeeking, editorMounted, editorMode]);
+    overlay.classList.toggle("is-quick-edit", quickEditMode && (editorMode === "grid" || editorMode === "product"));
+    overlay.classList.toggle("is-bulk-mode", bulkMode && editorMode === "grid");
+  }, [isDocked, isPeeking, quickEditMode, bulkMode, editorMounted, editorMode]);
 
   // Automatic debounced Undo snapshot tracker while editor is open
   useEffect(() => {
@@ -570,9 +615,18 @@ export default function EditorEnhancementsHost() {
     };
   }, [editorMounted]);
 
-  // Inject selection checkboxes onto Grid Editor product cards
+  // Inject selection checkboxes onto Grid Editor product cards ONLY when Bulk Edit mode is active
   useEffect(() => {
-    if (!editorMounted || editorMode !== "grid") return undefined;
+    const cleanupCheckboxes = () => {
+      document.querySelectorAll(".editor-card-select-wrap").forEach((el) => el.remove());
+      document.querySelectorAll(".editor-card.is-bulk-selected").forEach((el) => el.classList.remove("is-bulk-selected"));
+    };
+
+    if (!editorMounted || editorMode !== "grid" || !bulkMode) {
+      cleanupCheckboxes();
+      return undefined;
+    }
+
     const syncCheckboxes = () => {
       const props = getEditorProps();
       const ordered = (Array.isArray(props?.displayProducts) && props.displayProducts.length)
@@ -623,11 +677,29 @@ export default function EditorEnhancementsHost() {
 
     syncCheckboxes();
     const listEl = document.querySelector(".editor-list");
-    if (!listEl) return undefined;
+    if (!listEl) return cleanupCheckboxes;
     const obs = new MutationObserver(syncCheckboxes);
     obs.observe(listEl, { childList: true, subtree: false });
-    return () => obs.disconnect();
-  }, [editorMounted, editorMode, selectedIds]);
+    return () => {
+      obs.disconnect();
+    };
+  }, [editorMounted, editorMode, bulkMode, selectedIds]);
+
+  const handleSetQuickMode = (quick) => {
+    setQuickEditMode(quick);
+    try { window.localStorage.setItem("hd_editor_view_mode", quick ? "quick" : "all"); } catch {}
+  };
+
+  const handleToggleBulkMode = () => {
+    setBulkMode((prev) => {
+      const next = !prev;
+      if (!next) {
+        setSelectedIds(new Set());
+        setBulkFeedback("");
+      }
+      return next;
+    });
+  };
 
   const handleToggleDock = () => {
     setIsDocked((prev) => {
@@ -638,6 +710,7 @@ export default function EditorEnhancementsHost() {
   };
 
   const handleToggleDemoMode = () => {
+    setMoreMenuOpen(false);
     const props = getEditorProps();
     setDemoMode((prev) => {
       const next = !prev;
@@ -650,6 +723,27 @@ export default function EditorEnhancementsHost() {
       }
       return next;
     });
+  };
+
+  const triggerHiddenAction = (matchText) => {
+    setMoreMenuOpen(false);
+    const actions = document.querySelectorAll(".editor-sticky-top .editor-actions-enhanced .secondary-action");
+    for (const btn of actions) {
+      if ((btn.textContent || "").toLowerCase().includes(matchText.toLowerCase())) {
+        btn.click();
+        return;
+      }
+    }
+  };
+
+  const handleToggleReferenceOnly = () => {
+    const props = getEditorProps();
+    if (typeof props?.setPlaceholderNonBordered === "function") {
+      props.setPlaceholderNonBordered(!props.placeholderNonBordered);
+      return;
+    }
+    const cb = document.querySelector(".editor-reference-mode-switch input[type='checkbox']");
+    if (cb) cb.click();
   };
 
   const handleUndo = () => {
@@ -724,6 +818,7 @@ export default function EditorEnhancementsHost() {
         if (changes.promoText !== undefined) {
           next.promoText = changes.promoText;
           next.pdpPromoText = changes.promoText;
+          next.promo = changes.promoText;
         }
         if (changes.badge !== undefined) {
           next.badge = changes.badge;
@@ -733,13 +828,16 @@ export default function EditorEnhancementsHost() {
         }
         if (changes.discountPct !== undefined) {
           const basePrice = toPriceNumber(p.price, 0);
-          const baseWas = toPriceNumber(p.wasPrice, 0);
+          const baseWas = toPriceNumber(p.wasPrice || p.was, 0);
           if (changes.discountPct === 0) {
             next.wasPrice = "";
+            next.was = "";
           } else if (baseWas > 0) {
             next.price = Number((baseWas * (1 - changes.discountPct / 100)).toFixed(2));
           } else if (basePrice > 0) {
-            next.wasPrice = Number((basePrice / (1 - changes.discountPct / 100)).toFixed(2));
+            const calcWas = Number((basePrice / (1 - changes.discountPct / 100)).toFixed(2));
+            next.wasPrice = calcWas;
+            next.was = String(calcWas);
           }
         }
         if (changes.specialTag) {
@@ -758,6 +856,9 @@ export default function EditorEnhancementsHost() {
   };
 
   const currentProps = editorMounted ? getEditorProps() : null;
+  const referenceOnlyActive = Boolean(currentProps?.placeholderNonBordered);
+  const supportsQuickToggle = editorMode === "grid" || editorMode === "product";
+
   const siteImages = useMemo(
     () => (libraryOpen && currentProps ? collectSiteImages(currentProps.products, currentProps.mockupSettings) : []),
     [libraryOpen, editorMounted]
@@ -777,6 +878,94 @@ export default function EditorEnhancementsHost() {
         ? createPortal(
             <>
               <div className="editor-utility-bar" role="toolbar" aria-label="Editor tools">
+                {supportsQuickToggle ? (
+                  <div className="editor-mode-segmented" role="group" aria-label="Field detail level">
+                    <button
+                      type="button"
+                      className={quickEditMode ? "active" : ""}
+                      onClick={() => handleSetQuickMode(true)}
+                      title="Show only the most common fields (name, brand, badge, price, images)"
+                    >
+                      <Sparkles size={13} />
+                      <span>Quick Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={!quickEditMode ? "active" : ""}
+                      onClick={() => handleSetQuickMode(false)}
+                      title="Show all product fields including model, filters, and stock options"
+                    >
+                      <SlidersHorizontal size={13} />
+                      <span>All Fields</span>
+                    </button>
+                  </div>
+                ) : null}
+
+                {editorMode === "grid" ? (
+                  <button
+                    type="button"
+                    className={`editor-utility-btn ${bulkMode ? "active" : ""}`}
+                    onClick={handleToggleBulkMode}
+                    title="Select multiple products to update promos, badges, or discounts together"
+                  >
+                    <CheckSquare size={14} />
+                    <span>Bulk Edit</span>
+                  </button>
+                ) : null}
+
+                {supportsQuickToggle ? <div className="editor-utility-divider" aria-hidden="true" /> : null}
+
+                <div className="editor-utility-group">
+                  <button
+                    type="button"
+                    className="editor-utility-btn editor-utility-btn-icon"
+                    onClick={handleUndo}
+                    disabled={!undoStack.length}
+                    title="Undo last change (Ctrl+Z)"
+                    aria-label="Undo"
+                  >
+                    <Undo2 size={14} />
+                    {undoStack.length ? <span className="editor-utility-count">{undoStack.length}</span> : null}
+                  </button>
+                  <button
+                    type="button"
+                    className="editor-utility-btn editor-utility-btn-icon"
+                    onClick={handleRedo}
+                    disabled={!redoStack.length}
+                    title="Redo change (Ctrl+Shift+Z)"
+                    aria-label="Redo"
+                  >
+                    <Redo2 size={14} />
+                    {redoStack.length ? <span className="editor-utility-count">{redoStack.length}</span> : null}
+                  </button>
+                  <button
+                    type="button"
+                    className="editor-utility-btn"
+                    onClick={() => {
+                      setLibraryCallback(null);
+                      setLibraryOpen(true);
+                    }}
+                    title="Browse and reuse any image already uploaded on the site"
+                  >
+                    <Images size={14} />
+                    <span>Library</span>
+                  </button>
+                </div>
+
+                {referenceOnlyActive && editorMode === "grid" ? (
+                  <button
+                    type="button"
+                    className="editor-ref-active-pill"
+                    onClick={handleToggleReferenceOnly}
+                    title="Reference Products Only is active. Click to show all products."
+                  >
+                    <Package size={12} />
+                    <span>Ref. Only: On</span>
+                  </button>
+                ) : null}
+
+                <div className="editor-utility-spacer" />
+
                 <div className="editor-utility-group">
                   <button
                     type="button"
@@ -785,7 +974,7 @@ export default function EditorEnhancementsHost() {
                     title={isDocked ? "Switch back to centered full view" : "Dock editor to the right side to watch live page updates"}
                   >
                     {isDocked ? <Maximize2 size={14} /> : <PanelRight size={14} />}
-                    <span>{isDocked ? "Full View" : "Dock Right"}</span>
+                    <span>{isDocked ? "Full" : "Dock"}</span>
                   </button>
 
                   <button
@@ -798,74 +987,78 @@ export default function EditorEnhancementsHost() {
                     title="Press and hold to temporarily hide the editor and inspect the live page"
                   >
                     <Eye size={14} />
-                    <span>Hold to Peek</span>
+                    <span>Peek</span>
                   </button>
-                </div>
 
-                <div className="editor-utility-divider" aria-hidden="true" />
+                  <div className="editor-more-wrap" ref={moreMenuRef}>
+                    <button
+                      type="button"
+                      className={`editor-utility-btn editor-utility-btn-icon ${moreMenuOpen ? "active" : ""}`}
+                      onClick={() => setMoreMenuOpen((open) => !open)}
+                      aria-expanded={moreMenuOpen}
+                      aria-haspopup="menu"
+                      title="More editor options"
+                      aria-label="More options"
+                    >
+                      <MoreHorizontal size={15} />
+                    </button>
 
-                <div className="editor-utility-group">
-                  <button
-                    type="button"
-                    className="editor-utility-btn"
-                    onClick={handleUndo}
-                    disabled={!undoStack.length}
-                    title="Undo last change (Ctrl+Z)"
-                  >
-                    <Undo2 size={14} />
-                    <span>Undo{undoStack.length ? ` (${undoStack.length})` : ""}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="editor-utility-btn"
-                    onClick={handleRedo}
-                    disabled={!redoStack.length}
-                    title="Redo change (Ctrl+Shift+Z)"
-                  >
-                    <Redo2 size={14} />
-                    <span>Redo{redoStack.length ? ` (${redoStack.length})` : ""}</span>
-                  </button>
-                </div>
+                    {moreMenuOpen ? (
+                      <div className="editor-more-menu" role="menu">
+                        <button type="button" role="menuitem" className="editor-more-item" onClick={handleToggleDemoMode}>
+                          {demoMode ? <Eye size={14} /> : <EyeOff size={14} />}
+                          <span>Clean Demo Mode</span>
+                          <span className={`editor-more-pill ${demoMode ? "on" : ""}`}>{demoMode ? "On" : "Off"}</span>
+                        </button>
 
-                <div className="editor-utility-divider" aria-hidden="true" />
+                        {editorMode === "grid" ? (
+                          <>
+                            <button type="button" role="menuitem" className="editor-more-item" onClick={handleToggleReferenceOnly}>
+                              <Package size={14} />
+                              <span>Reference Products Only</span>
+                              <span className={`editor-more-pill ${referenceOnlyActive ? "on" : ""}`}>{referenceOnlyActive ? "On" : "Off"}</span>
+                            </button>
+                            <div className="editor-more-divider" />
+                            <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Expand All")}>
+                              <ChevronDown size={14} />
+                              <span>Expand All Products</span>
+                            </button>
+                            <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Collapse All")}>
+                              <ChevronUp size={14} />
+                              <span>Collapse All Products</span>
+                            </button>
+                          </>
+                        ) : null}
 
-                <div className="editor-utility-group">
-                  <button
-                    type="button"
-                    className="editor-utility-btn"
-                    onClick={() => {
-                      setLibraryCallback(null);
-                      setLibraryOpen(true);
-                    }}
-                    title="Browse and reuse any image already uploaded on the site"
-                  >
-                    <Images size={14} />
-                    <span>Image Library</span>
-                  </button>
-                </div>
+                        {editorMode === "configurator" ? (
+                          <>
+                            <div className="editor-more-divider" />
+                            <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Reset Product Defaults")}>
+                              <Layers size={14} />
+                              <span>Reset Product Defaults</span>
+                            </button>
+                          </>
+                        ) : null}
 
-                <div className="editor-utility-spacer" />
-
-                <div className="editor-utility-group">
-                  <button
-                    type="button"
-                    className={`editor-utility-btn editor-demo-btn ${demoMode ? "active" : ""}`}
-                    onClick={handleToggleDemoMode}
-                    title="Hide the orange Mockup Editor button in the header for clean demos. Press Ctrl+Shift+E or double-click the Home Depot logo to bring it back."
-                  >
-                    {demoMode ? <Eye size={14} /> : <EyeOff size={14} />}
-                    <span>{demoMode ? "Exit Demo Mode" : "Clean Demo Mode"}</span>
-                  </button>
+                        <div className="editor-more-divider" />
+                        <button type="button" role="menuitem" className="editor-more-item" onClick={() => triggerHiddenAction("Reload")}>
+                          <RotateCcw size={14} />
+                          <span>Reload Saved Data</span>
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
               </div>
 
-              {editorMode === "grid" ? (
+              {editorMode === "grid" && bulkMode ? (
                 <BulkEditBar
                   products={visibleGridProducts}
                   selectedIds={selectedIds}
                   onSelectAll={() => setSelectedIds(new Set(visibleGridProducts.map((p) => p.id)))}
                   onClearSelection={() => setSelectedIds(new Set())}
                   onApplyBulk={handleApplyBulk}
+                  onExitBulk={handleToggleBulkMode}
                   bulkFeedback={bulkFeedback}
                 />
               ) : null}

@@ -35,7 +35,51 @@ body.hd-demo-mode .hd-editor-main-button {
   white-space: nowrap;
 }
 
-/* 2. Docked Right Side-Drawer Mode */
+/* 2. Decluttered Sticky Top Bar */
+#root .editor-overlay .editor-header {
+  padding: 12px 20px 8px !important;
+  align-items: center !important;
+}
+
+#root .editor-overlay .editor-header .editor-kicker,
+#root .editor-overlay .editor-header p {
+  display: none !important;
+}
+
+#root .editor-overlay .editor-header h2 {
+  margin: 0 !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+}
+
+#root .editor-overlay .editor-actions-enhanced {
+  padding: 6px 20px 10px !important;
+  gap: 8px !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Move secondary actions (Expand All, Collapse All, Reload, Reset) & Reference Only card into More menu */
+#root .editor-overlay .editor-actions-enhanced .secondary-action,
+#root .editor-overlay .editor-reference-mode-wrap {
+  display: none !important;
+}
+
+/* 3. Quick Edit Mode (hide technical/advanced fields by default) */
+#root .editor-overlay.is-quick-edit .editor-section-card-stock {
+  display: none !important;
+}
+
+#root .editor-overlay.is-quick-edit .editor-section-stack .editor-section-card:not(.editor-section-card-images):not(.editor-section-card-gallery):not(.editor-section-card-stock) .editor-section-grid:not(.editor-section-grid-pricing) > label:nth-child(2),
+#root .editor-overlay.is-quick-edit .editor-section-stack .editor-section-card:not(.editor-section-card-images):not(.editor-section-card-gallery):not(.editor-section-card-stock) .editor-section-grid:not(.editor-section-grid-pricing) > label:nth-child(3),
+#root .editor-overlay.is-quick-edit .editor-section-stack .editor-section-card:not(.editor-section-card-images):not(.editor-section-card-gallery):not(.editor-section-card-stock) .editor-section-grid:not(.editor-section-grid-pricing) > label:nth-child(5),
+#root .editor-overlay.is-quick-edit .editor-section-stack .editor-section-card:not(.editor-section-card-images):not(.editor-section-card-gallery):not(.editor-section-card-stock) .editor-section-grid:not(.editor-section-grid-pricing) > label:nth-child(6),
+#root .editor-overlay.is-quick-edit .editor-section-stack .editor-section-card:not(.editor-section-card-images):not(.editor-section-card-gallery):not(.editor-section-card-stock) .editor-section-grid:not(.editor-section-grid-pricing) > label:nth-child(7),
+#root .editor-overlay.is-quick-edit .editor-section-stack .editor-section-card:not(.editor-section-card-images):not(.editor-section-card-gallery):not(.editor-section-card-stock) .editor-section-grid:not(.editor-section-grid-pricing) > label:nth-child(8) {
+  display: none !important;
+}
+
+/* 4. Docked Right Side-Drawer Mode */
 #root .editor-overlay.is-docked {
   background: transparent !important;
   backdrop-filter: none !important;
@@ -65,7 +109,7 @@ body.hd-demo-mode .hd-editor-main-button {
   grid-template-columns: 1fr !important;
 }
 
-/* 3. Hold-to-Peek Mode */
+/* 5. Hold-to-Peek Mode */
 #root .editor-overlay.is-peeking {
   background: transparent !important;
   backdrop-filter: none !important;
@@ -81,13 +125,13 @@ body.hd-demo-mode .hd-editor-main-button {
   opacity: 1;
 }
 
-/* 4. Editor Utility Bar */
+/* 6. Editor Utility Bar */
 .editor-utility-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
-  padding: 7px 14px;
+  gap: 6px;
+  padding: 7px 20px;
   background: #f4f5f7;
   border-top: 1px solid #e5e7eb;
   border-bottom: 1px solid #e5e7eb;
@@ -111,11 +155,42 @@ body.hd-demo-mode .hd-editor-main-button {
   flex: 1 1 auto;
 }
 
+.editor-mode-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: #e4e4e7;
+  gap: 2px;
+}
+
+.editor-mode-segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #52525b;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+  white-space: nowrap;
+}
+
+.editor-mode-segmented button.active {
+  background: #ffffff;
+  color: #18181b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
 .editor-utility-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 8px;
+  padding: 5px 9px;
   border-radius: 7px;
   border: 1px solid #d4d4d8;
   background: #ffffff;
@@ -125,6 +200,16 @@ body.hd-demo-mode .hd-editor-main-button {
   cursor: pointer;
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
   white-space: nowrap;
+}
+
+.editor-utility-btn-icon {
+  padding: 5px 7px;
+}
+
+.editor-utility-count {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #71717a;
 }
 
 .editor-utility-btn:hover:not(:disabled) {
@@ -143,15 +228,90 @@ body.hd-demo-mode .hd-editor-main-button {
   color: #c2410c;
 }
 
-.editor-demo-btn.active {
-  background: #18181b;
-  border-color: #18181b;
-  color: #ffffff;
+.editor-ref-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #fdba74;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
-/* 5. Bulk Edit Bar & Product Selection Checkboxes */
+/* More (...) Dropdown Menu */
+.editor-more-wrap {
+  position: relative;
+}
+
+.editor-more-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 12000;
+  min-width: 230px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.editor-more-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #27272a;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.editor-more-item:hover {
+  background: #f4f4f5;
+}
+
+.editor-more-item > span:first-of-type {
+  flex: 1;
+}
+
+.editor-more-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #71717a;
+}
+
+.editor-more-pill.on {
+  background: #fff4ed;
+  color: #c2410c;
+}
+
+.editor-more-divider {
+  height: 1px;
+  background: #e4e4e7;
+  margin: 4px 4px;
+}
+
+/* 7. Bulk Edit Bar & Product Selection Checkboxes (only shown when Bulk Edit is toggled on) */
 .editor-bulk-bar {
-  margin: 12px 20px 4px;
+  margin: 10px 20px 4px;
   padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid #e4e4e7;
@@ -212,6 +372,22 @@ body.hd-demo-mode .hd-editor-main-button {
 .editor-bulk-hint {
   font-size: 12px;
   color: #71717a;
+}
+
+.editor-bulk-done-btn {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: #27272a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editor-bulk-done-btn:hover {
+  background: #f4f4f5;
 }
 
 .editor-bulk-controls {
@@ -291,10 +467,11 @@ body.hd-demo-mode .hd-editor-main-button {
   position: relative !important;
 }
 
+/* Inset cleanly inside the rounded thumbnail frame so it never clips */
 .editor-card-select-wrap {
   position: absolute;
-  top: -6px;
-  left: -6px;
+  top: 6px;
+  left: 6px;
   z-index: 4;
   display: inline-flex;
   align-items: center;
@@ -302,14 +479,16 @@ body.hd-demo-mode .hd-editor-main-button {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
   cursor: pointer;
 }
 
 .editor-card-select-checkbox {
-  width: 17px;
-  height: 17px;
+  width: 14px;
+  height: 14px;
+  margin: 0;
   accent-color: #f96302;
   cursor: pointer;
 }
@@ -319,7 +498,7 @@ body.hd-demo-mode .hd-editor-main-button {
   box-shadow: 0 0 0 2px rgba(249, 99, 2, 0.14) !important;
 }
 
-/* 6. Carousel Multi-File Drag & Drop Zone */
+/* 8. Carousel Multi-File Drag & Drop Zone */
 .editor-gallery-dropzone {
   margin-top: 8px;
   border: 1.5px dashed #cbd5e1;
@@ -353,7 +532,7 @@ body.hd-demo-mode .hd-editor-main-button {
   margin-bottom: 2px;
 }
 
-/* 7. Image Library Button & Modal */
+/* 9. Image Library Button & Modal */
 .editor-image-library-button {
   display: inline-flex;
   align-items: center;
