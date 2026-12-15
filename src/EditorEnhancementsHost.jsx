@@ -4,7 +4,6 @@ import {
   Check,
   CheckSquare,
   Copy,
-  Download,
   Eye,
   EyeOff,
   Images,
@@ -14,7 +13,6 @@ import {
   Search,
   Square,
   Undo2,
-  Upload,
   X
 } from "lucide-react";
 
@@ -395,7 +393,6 @@ export default function EditorEnhancementsHost() {
   const panelRef = useRef(null);
   const lastSerializedRef = useRef("");
   const lastSnapshotAtRef = useRef(0);
-  const importInputRef = useRef(null);
 
   const getEditorProps = () => {
     const panelEl = panelRef.current || document.querySelector(".editor-panel");
@@ -403,6 +400,7 @@ export default function EditorEnhancementsHost() {
     return fiber?.memoizedProps || null;
   };
 
+  // Sync Clean Demo Mode class on body
   useEffect(() => {
     document.body.classList.toggle("hd-demo-mode", demoMode);
   }, [demoMode]);
@@ -413,6 +411,7 @@ export default function EditorEnhancementsHost() {
     return () => window.clearTimeout(timer);
   }, [demoToastVisible]);
 
+  // Global Demo Mode shortcuts: Ctrl+Shift+E and double-click Home Depot logo
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "e") {
@@ -441,6 +440,7 @@ export default function EditorEnhancementsHost() {
     };
   }, []);
 
+  // Observe DOM for .editor-panel mount/unmount and inject portal host into .editor-sticky-top
   useEffect(() => {
     const syncEditorPresence = () => {
       const overlay = document.querySelector(".editor-overlay");
@@ -462,6 +462,7 @@ export default function EditorEnhancementsHost() {
         }
         setPortalContainer((prev) => (prev === host ? prev : host));
 
+        // Capture initial baseline snapshot for Undo
         if (props?.products && !lastSerializedRef.current) {
           try {
             lastSerializedRef.current = JSON.stringify({
@@ -488,6 +489,7 @@ export default function EditorEnhancementsHost() {
     return () => observer.disconnect();
   }, []);
 
+  // Sync Docked & Peeking classes onto .editor-overlay
   useEffect(() => {
     const overlay = document.querySelector(".editor-overlay");
     if (!overlay) return;
@@ -495,6 +497,7 @@ export default function EditorEnhancementsHost() {
     overlay.classList.toggle("is-peeking", isPeeking);
   }, [isDocked, isPeeking, editorMounted, editorMode]);
 
+  // Automatic debounced Undo snapshot tracker while editor is open
   useEffect(() => {
     if (!editorMounted) return undefined;
     const interval = window.setInterval(() => {
@@ -522,6 +525,7 @@ export default function EditorEnhancementsHost() {
     return () => window.clearInterval(interval);
   }, [editorMounted]);
 
+  // Attach multi-file drag-and-drop enhancement to PDP Carousel upload zone
   useEffect(() => {
     if (!editorMounted) return undefined;
     const handleDragOver = (e) => {
@@ -566,6 +570,7 @@ export default function EditorEnhancementsHost() {
     };
   }, [editorMounted]);
 
+  // Inject selection checkboxes onto Grid Editor product cards
   useEffect(() => {
     if (!editorMounted || editorMode !== "grid") return undefined;
     const syncCheckboxes = () => {
@@ -685,6 +690,7 @@ export default function EditorEnhancementsHost() {
     }
   };
 
+  // Keyboard shortcuts for Undo/Redo inside editor
   useEffect(() => {
     if (!editorMounted) return undefined;
     const onKeyDown = (e) => {
@@ -698,60 +704,6 @@ export default function EditorEnhancementsHost() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   });
-
-  const handleExportBackup = () => {
-    const props = getEditorProps();
-    if (!props) return;
-    try {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        products: props.products || [],
-        mockupSettings: props.mockupSettings || {}
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `hd-mockup-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      alert(`Backup export failed: ${err.message}`);
-    }
-  };
-
-  const handleImportBackup = async (file) => {
-    const props = getEditorProps();
-    if (!props?.setProducts) return;
-    try {
-      const text = await file.text();
-      const data = JSON.parse(text);
-      const importedProducts = Array.isArray(data?.products) ? data.products : Array.isArray(data) ? data : null;
-      if (!importedProducts) {
-        alert("Invalid backup file: expected a JSON export containing a products array.");
-        return;
-      }
-      if (!window.confirm(`Load ${importedProducts.length} products${data?.mockupSettings ? " and page settings" : ""} from "${file.name}"? Click Save afterwards to publish.`)) {
-        return;
-      }
-      try {
-        const currentSnap = {
-          products: JSON.parse(JSON.stringify(props.products || [])),
-          mockupSettings: JSON.parse(JSON.stringify(props.mockupSettings || {}))
-        };
-        setUndoStack((stack) => [...stack.slice(-24), currentSnap]);
-        setRedoStack([]);
-      } catch {}
-      props.setProducts(importedProducts);
-      if (typeof props.setMockupSettings === "function" && data?.mockupSettings) {
-        props.setMockupSettings(data.mockupSettings);
-      }
-    } catch (err) {
-      alert(`Backup import failed: ${err.message}`);
-    }
-  };
 
   const handleApplyBulk = (changes) => {
     const props = getEditorProps();
@@ -890,35 +842,6 @@ export default function EditorEnhancementsHost() {
                     <Images size={14} />
                     <span>Image Library</span>
                   </button>
-                  <button
-                    type="button"
-                    className="editor-utility-btn"
-                    onClick={handleExportBackup}
-                    title="Download a full JSON backup of all products and page settings"
-                  >
-                    <Download size={14} />
-                    <span>Export JSON</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="editor-utility-btn"
-                    onClick={() => importInputRef.current?.click()}
-                    title="Load a previously exported JSON backup into the editor"
-                  >
-                    <Upload size={14} />
-                    <span>Import JSON</span>
-                  </button>
-                  <input
-                    ref={importInputRef}
-                    type="file"
-                    accept="application/json,.json"
-                    style={{ display: "none" }}
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleImportBackup(file);
-                      e.target.value = "";
-                    }}
-                  />
                 </div>
 
                 <div className="editor-utility-spacer" />
