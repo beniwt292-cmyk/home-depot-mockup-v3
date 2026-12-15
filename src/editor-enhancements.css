@@ -842,10 +842,39 @@ html body #root .editor-overlay .editor-reference-mode-wrap {
   border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
 }
 
-/* Fix 3: Prevent PDP Carousel "Ready" badge from crowding or overlapping the red remove (x) button */
+/* Fix 3: Clean PDP Carousel row geometry — match preview size to grid track and keep Ready pill cleanly separated from remove (x) */
 #root .editor-overlay .editor-section-card-gallery .editor-gallery-url-row {
-  grid-template-columns: 26px 52px minmax(0, 1fr) 32px !important;
+  grid-template-columns: 24px 68px minmax(0, 1fr) 32px !important;
+  align-items: center !important;
   gap: 12px !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-preview {
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+  overflow: hidden !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-main:has(.editor-gallery-row-name) {
+  grid-template-columns: minmax(0, 1fr) max-content !important;
+  align-items: center !important;
+  gap: 6px 10px !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-title {
+  width: auto !important;
+  min-width: max-content !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  justify-content: flex-end !important;
+}
+
+#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-title span {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
 }
 
 #root .editor-overlay .editor-section-card-gallery .editor-gallery-row-actions {
@@ -855,15 +884,6 @@ html body #root .editor-overlay .editor-reference-mode-wrap {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-}
-
-#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-title {
-  margin-right: 4px !important;
-  flex-shrink: 0 !important;
-}
-
-#root .editor-overlay .editor-section-card-gallery .editor-gallery-row-title span {
-  white-space: nowrap !important;
 }
 
 /* Fix 4: Use a balanced 2-column grid for Product Details in Full View Quick Edit (only Brand & Badge are shown) */
