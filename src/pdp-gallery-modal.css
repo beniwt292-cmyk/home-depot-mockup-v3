@@ -31,7 +31,13 @@
   flex-direction: column;
   overflow: hidden;
   color: #333333;
-  font-family: inherit;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.pdp-gallery-modal-dialog * {
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .pdp-gallery-modal-close {
